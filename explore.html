@@ -379,12 +379,31 @@ html.still .rail i{transition:none}html.still .nudge{display:none}html.still .ra
     track.scrollLeft = idx * track.clientWidth;
   });
 
-  /* iPhones give the motion sensor to a page only after a tap asked for it */
+  /* iPhones and some Androids (Brave) give the motion sensor only after an explicit user gesture */
   var asked = false;
-  window.addEventListener("pointerdown", function () {
-    if (asked) return; asked = true;
-    try { if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") DeviceOrientationEvent.requestPermission().then(function () { if (window.MfxMotion) MfxMotion.refresh(); }).catch(function () {}); } catch (e) {}
-  }, { passive: true });
+  function askMotion() {
+    if (asked) return;
+    asked = true;
+    try {
+      if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") {
+        DeviceOrientationEvent.requestPermission().then(function (s) {
+          if (s === "granted" && window.MfxMotion) MfxMotion.refresh();
+          var b = document.getElementById("motion-btn"); if (b) b.remove();
+        }).catch(function () {});
+      } else if (window.MfxMotion) {
+        MfxMotion.refresh();
+        var b = document.getElementById("motion-btn"); if (b) b.remove();
+      }
+    } catch (e) {}
+  }
+  window.addEventListener("pointerdown", askMotion, { passive: true });
+  // Visible button for Brave / strict browsers
+  var btn = document.createElement("button");
+  btn.id = "motion-btn";
+  btn.textContent = "Enable Motion";
+  btn.style.cssText = "position:fixed;z-index:40;bottom:calc(env(safe-area-inset-bottom,0px)+80px);left:50%;transform:translateX(-50%);padding:10px 18px;border:0;border-radius:999px;background:#48d8ff;color:#05030c;font:700 13px/1 system-ui;letter-spacing:.08em;box-shadow:0 4px 16px rgba(72,216,255,.4)";
+  btn.addEventListener("click", askMotion);
+  document.body.appendChild(btn);
 
   /* The menu calls these when a portal (or the centre) finishes its dive, exactly as it opens an app inside Core. */
   window.MeridianCorePage = { open: function () { openGal("core"); } };
