@@ -200,14 +200,9 @@
   /* ---------- targets ---------- */
   var scene, b1, b2, b3, b4;
   function resize() {
-    var vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-    var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    W = Math.floor(vw * DPR); H = Math.floor(vh * DPR);
+    W = Math.floor(window.innerWidth * DPR); H = Math.floor(window.innerHeight * DPR);
     canvas.width = W; canvas.height = H;
-    canvas.style.width = vw + "px";
-    canvas.style.height = vh + "px";
-    // Match app: square visual sized to the smaller side, slightly inset so Core stays dead-center even with browser chrome
-    S = Math.min(W, H) * 0.92;
+    S = Math.min(W, H * 0.92);
     scene = makeTarget(W, H);
     var q = LOWQ ? 4 : 3;
     b1 = makeTarget(Math.max(2, W >> 2), Math.max(2, H >> 2));
@@ -216,7 +211,6 @@
     b4 = makeTarget(Math.max(2, W >> 4), Math.max(2, H >> 4));
   }
   window.addEventListener('resize', resize); resize();
-  if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
 
   function bindTex(unit, tex, loc) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc, unit); }
   function toTarget(t) { gl.bindFramebuffer(gl.FRAMEBUFFER, t ? t.fbo : null); gl.viewport(0, 0, t ? t.w : W, t ? t.h : H); }
@@ -228,14 +222,13 @@
     for (var i = 0; i < 4; i++) pulse.push(PORTALS[i].x, PORTALS[i].y, PORTAL_R, 1);
     gl.useProgram(pBg);
     gl.uniform2f(pBg.u.res, tgt.w, tgt.h); gl.uniform1f(pBg.u.S, S * (tgt.w / W)); gl.uniform1f(pBg.u.time, time);
-    gl.uniform4fv(pBg.u['pt[0]'], new Float32Array(pulse)); gl.uniform2f(pBg.u.par, 0.0, 0.0);   // site: no tilt, matches static app look
+    gl.uniform4fv(pBg.u['pt[0]'], new Float32Array(pulse)); gl.uniform2f(pBg.u.par, -tiltX * 0.12, tiltY * 0.12);
     gl.uniform3f(pBg.u.dive, DIVE[0], DIVE[1], DIVE[2]); gl.uniform4f(pBg.u.acc, ACC[0], ACC[1], ACC[2], ACC[3]);
     drawQuad();
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
     gl.useProgram(pFib);
-    gl.uniform1f(pFib.u.time, time); gl.uniform2f(pFib.u.tilt, 0.0, 0.0);   // site: no tilt gl.uniform1f(pFib.u.kind, 0);
-    var sc = S / Math.max(tgt.w, tgt.h);
-    gl.uniform2f(pFib.u.sc, sc, sc);
+    gl.uniform1f(pFib.u.time, time); gl.uniform2f(pFib.u.tilt, tiltX, tiltY); gl.uniform1f(pFib.u.kind, 0);
+    gl.uniform2f(pFib.u.sc, (S / tgt.w) * 1.0, (S / tgt.h) * 1.0);
     gl.uniform3f(pFib.u.dive, DIVE[0], DIVE[1], DIVE[2]);
     gl.bindVertexArray(fibVAO); gl.drawArrays(gl.LINES, 0, fibCount);
     gl.uniform1f(pFib.u.kind, 1); gl.drawArrays(gl.POINTS, 0, fibCount);
@@ -268,20 +261,16 @@
   var labelEls = PORTALS.map(function (p) {
     var e = document.createElement('div'); e.className = 'plabel'; e.textContent = MODULES[p.id].label; labels.appendChild(e); return e;
   });
-  function portalScreen(p) { // unit -> css px, locked to visualViewport so labels match the GL center
-    var vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
-    var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    var s = (S / DPR) / 2;
-    return { x: vw / 2 + p.x * s, y: vh / 2 - p.y * s, r: PORTAL_R * s };
+  function portalScreen(p) { // unit -> css px
+    var cw = window.innerWidth, ch = window.innerHeight, s = S / DPR / 2;
+    return { x: cw / 2 + p.x * s, y: ch / 2 - p.y * s, r: PORTAL_R * s };
   }
   var coreLabel = document.createElement('div'); coreLabel.className = 'plabel core'; coreLabel.textContent = 'CORE'; labels.appendChild(coreLabel);
   function layoutLabels() {
-    var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    coreLabel.style.left = '50%'; coreLabel.style.top = (vh / 2) + 'px'; coreLabel.style.transform = 'translate(-50%,-50%)';
+    coreLabel.style.left = '50%'; coreLabel.style.top = (window.innerHeight / 2) + 'px'; coreLabel.style.transform = 'translate(-50%,-50%)';
     PORTALS.forEach(function (p, i) { var s = portalScreen(p); var e = labelEls[i]; e.style.left = s.x + 'px'; e.style.top = s.y + 'px'; e.style.transform = 'translate(-50%,-50%)'; });
   }
   window.addEventListener('resize', layoutLabels); layoutLabels();
-  if (window.visualViewport) window.visualViewport.addEventListener("resize", layoutLabels);
 
   var anim = { t0: 0, dur: 0 };
   function startAnim(dur) { anim.t0 = performance.now(); anim.dur = dur; }
