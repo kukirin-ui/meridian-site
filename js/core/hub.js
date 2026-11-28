@@ -200,10 +200,14 @@
   /* ---------- targets ---------- */
   var scene, b1, b2, b3, b4;
   function resize() {
-    W = Math.floor(window.innerWidth * DPR); H = Math.floor(window.innerHeight * DPR);
+    var vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    W = Math.floor(vw * DPR); H = Math.floor(vh * DPR);
     canvas.width = W; canvas.height = H;
-    // Always center a perfect square visual using the smaller dimension, with a small margin so Core stays dead-center and portals stay symmetric on any aspect
-    S = Math.min(W, H) * 0.88;
+    canvas.style.width = vw + "px";
+    canvas.style.height = vh + "px";
+    // Match app: square visual sized to the smaller side, slightly inset so Core stays dead-center even with browser chrome
+    S = Math.min(W, H) * 0.92;
     scene = makeTarget(W, H);
     var q = LOWQ ? 4 : 3;
     b1 = makeTarget(Math.max(2, W >> 2), Math.max(2, H >> 2));
@@ -212,6 +216,7 @@
     b4 = makeTarget(Math.max(2, W >> 4), Math.max(2, H >> 4));
   }
   window.addEventListener('resize', resize); resize();
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
 
   function bindTex(unit, tex, loc) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(loc, unit); }
   function toTarget(t) { gl.bindFramebuffer(gl.FRAMEBUFFER, t ? t.fbo : null); gl.viewport(0, 0, t ? t.w : W, t ? t.h : H); }
@@ -229,7 +234,8 @@
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
     gl.useProgram(pFib);
     gl.uniform1f(pFib.u.time, time); gl.uniform2f(pFib.u.tilt, tiltX, tiltY); gl.uniform1f(pFib.u.kind, 0);
-    gl.uniform2f(pFib.u.sc, (S / Math.max(tgt.w, tgt.h)) * 1.0, (S / Math.max(tgt.w, tgt.h)) * 1.0);
+    var sc = S / Math.max(tgt.w, tgt.h);
+    gl.uniform2f(pFib.u.sc, sc, sc);
     gl.uniform3f(pFib.u.dive, DIVE[0], DIVE[1], DIVE[2]);
     gl.bindVertexArray(fibVAO); gl.drawArrays(gl.LINES, 0, fibCount);
     gl.uniform1f(pFib.u.kind, 1); gl.drawArrays(gl.POINTS, 0, fibCount);
@@ -262,16 +268,20 @@
   var labelEls = PORTALS.map(function (p) {
     var e = document.createElement('div'); e.className = 'plabel'; e.textContent = MODULES[p.id].label; labels.appendChild(e); return e;
   });
-  function portalScreen(p) { // unit -> css px
-    var cw = window.innerWidth, ch = window.innerHeight, s = S / DPR / 2;
-    return { x: cw / 2 + p.x * s, y: ch / 2 - p.y * s, r: PORTAL_R * s };
+  function portalScreen(p) { // unit -> css px, locked to visualViewport so labels match the GL center
+    var vw = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    var s = (S / DPR) / 2;
+    return { x: vw / 2 + p.x * s, y: vh / 2 - p.y * s, r: PORTAL_R * s };
   }
   var coreLabel = document.createElement('div'); coreLabel.className = 'plabel core'; coreLabel.textContent = 'CORE'; labels.appendChild(coreLabel);
   function layoutLabels() {
-    coreLabel.style.left = '50%'; coreLabel.style.top = (window.innerHeight / 2) + 'px'; coreLabel.style.transform = 'translate(-50%,-50%)';
+    var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    coreLabel.style.left = '50%'; coreLabel.style.top = (vh / 2) + 'px'; coreLabel.style.transform = 'translate(-50%,-50%)';
     PORTALS.forEach(function (p, i) { var s = portalScreen(p); var e = labelEls[i]; e.style.left = s.x + 'px'; e.style.top = s.y + 'px'; e.style.transform = 'translate(-50%,-50%)'; });
   }
   window.addEventListener('resize', layoutLabels); layoutLabels();
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", layoutLabels);
 
   var anim = { t0: 0, dur: 0 };
   function startAnim(dur) { anim.t0 = performance.now(); anim.dur = dur; }
