@@ -295,7 +295,15 @@
   }
 
   /* ---------------- one frame ---------------- */
-  function cover() { var sa = rs.w / rs.h; return [sa > PH.aspect ? 1 : sa / PH.aspect, sa > PH.aspect ? PH.aspect / sa : 1]; }
+  function cover() { 
+    var sa = rs.w / rs.h; 
+    var pa = PH.aspect || (1080/2340);
+    // Prefer cover but clamp so the motif stays near center and no extreme stretch on odd aspects
+    var sx = sa > pa ? 1 : sa / pa;
+    var sy = sa > pa ? pa / sa : 1;
+    var scale = Math.min(sx, sy, 1.05); // slight headroom
+    return [sx / scale * 0.98, sy / scale * 0.98];
+  }
   function frame(dt) {
     if (!rs) size();
     var P = prefsNow(), live = run ? 1 : 0, lvl = LVL[P.l], gyro = run && P.v === 'on';

@@ -202,7 +202,8 @@
   function resize() {
     W = Math.floor(window.innerWidth * DPR); H = Math.floor(window.innerHeight * DPR);
     canvas.width = W; canvas.height = H;
-    S = Math.min(W, H * 0.92);
+    // Always center a perfect square visual using the smaller dimension, with a small margin so Core stays dead-center and portals stay symmetric on any aspect
+    S = Math.min(W, H) * 0.88;
     scene = makeTarget(W, H);
     var q = LOWQ ? 4 : 3;
     b1 = makeTarget(Math.max(2, W >> 2), Math.max(2, H >> 2));
@@ -228,7 +229,7 @@
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
     gl.useProgram(pFib);
     gl.uniform1f(pFib.u.time, time); gl.uniform2f(pFib.u.tilt, tiltX, tiltY); gl.uniform1f(pFib.u.kind, 0);
-    gl.uniform2f(pFib.u.sc, (S / tgt.w) * 1.0, (S / tgt.h) * 1.0);
+    gl.uniform2f(pFib.u.sc, (S / Math.max(tgt.w, tgt.h)) * 1.0, (S / Math.max(tgt.w, tgt.h)) * 1.0);
     gl.uniform3f(pFib.u.dive, DIVE[0], DIVE[1], DIVE[2]);
     gl.bindVertexArray(fibVAO); gl.drawArrays(gl.LINES, 0, fibCount);
     gl.uniform1f(pFib.u.kind, 1); gl.drawArrays(gl.POINTS, 0, fibCount);

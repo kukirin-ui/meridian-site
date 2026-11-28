@@ -100,8 +100,16 @@
   }
   function setEnabled(v) {
     v = !!v; if (v === on) return; on = v;
-    if (on) { zero(); window.addEventListener('deviceorientation', onEvent); }     /* the next steady reading becomes zero */
-    else { window.removeEventListener('deviceorientation', onEvent); zero(); }
+    if (on) { 
+      zero(); 
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission().then(function(state) {
+          if (state === 'granted') window.addEventListener('deviceorientation', onEvent);
+        }).catch(function(){});
+      } else {
+        window.addEventListener('deviceorientation', onEvent);
+      }
+    } else { window.removeEventListener('deviceorientation', onEvent); zero(); }
   }
   on = false; setEnabled(motionOn());
   window.addEventListener('storage', function (e) { if (e.key === 'm-prefs' || e.key === 'm-motion') setEnabled(motionOn()); });
