@@ -206,8 +206,8 @@
     canvas.width = W; canvas.height = H;
     canvas.style.width = vw + "px";
     canvas.style.height = vh + "px";
-    // Force app-like square: size to width, center on screen. Tall browser chrome no longer stretches the swirl.
-    S = Math.min(W, H) * 0.78;
+    // Match app: square visual sized to the smaller side, slightly inset so Core stays dead-center even with browser chrome
+    S = Math.min(W, H) * 0.92;
     scene = makeTarget(W, H);
     var q = LOWQ ? 4 : 3;
     b1 = makeTarget(Math.max(2, W >> 2), Math.max(2, H >> 2));
@@ -228,13 +228,13 @@
     for (var i = 0; i < 4; i++) pulse.push(PORTALS[i].x, PORTALS[i].y, PORTAL_R, 1);
     gl.useProgram(pBg);
     gl.uniform2f(pBg.u.res, tgt.w, tgt.h); gl.uniform1f(pBg.u.S, S * (tgt.w / W)); gl.uniform1f(pBg.u.time, time);
-    gl.uniform4fv(pBg.u['pt[0]'], new Float32Array(pulse)); gl.uniform2f(pBg.u.par, -tiltX * 0.12, tiltY * 0.12);
+    gl.uniform4fv(pBg.u['pt[0]'], new Float32Array(pulse)); gl.uniform2f(pBg.u.par, 0.0, 0.0);   // site: no tilt, matches static app look
     gl.uniform3f(pBg.u.dive, DIVE[0], DIVE[1], DIVE[2]); gl.uniform4f(pBg.u.acc, ACC[0], ACC[1], ACC[2], ACC[3]);
     drawQuad();
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
     gl.useProgram(pFib);
-    gl.uniform1f(pFib.u.time, time); gl.uniform2f(pFib.u.tilt, tiltX, tiltY); gl.uniform1f(pFib.u.kind, 0);
-    var sc = S / tgt.w;   // lock to width — matches app square, kills vertical stretch
+    gl.uniform1f(pFib.u.time, time); gl.uniform2f(pFib.u.tilt, 0.0, 0.0);   // site: no tilt gl.uniform1f(pFib.u.kind, 0);
+    var sc = S / Math.max(tgt.w, tgt.h);
     gl.uniform2f(pFib.u.sc, sc, sc);
     gl.uniform3f(pFib.u.dive, DIVE[0], DIVE[1], DIVE[2]);
     gl.bindVertexArray(fibVAO); gl.drawArrays(gl.LINES, 0, fibCount);
