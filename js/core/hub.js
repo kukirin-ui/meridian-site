@@ -206,8 +206,8 @@
     canvas.width = W; canvas.height = H;
     canvas.style.width = vw + "px";
     canvas.style.height = vh + "px";
-    // Match app: square visual sized to the smaller side, slightly inset so Core stays dead-center even with browser chrome
-    S = Math.min(W, H) * 0.92;
+    // Force app-like square: size to width, center on screen. Tall browser chrome no longer stretches the swirl.
+    S = Math.min(W, H) * 0.78;
     scene = makeTarget(W, H);
     var q = LOWQ ? 4 : 3;
     b1 = makeTarget(Math.max(2, W >> 2), Math.max(2, H >> 2));
@@ -234,7 +234,7 @@
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
     gl.useProgram(pFib);
     gl.uniform1f(pFib.u.time, time); gl.uniform2f(pFib.u.tilt, tiltX, tiltY); gl.uniform1f(pFib.u.kind, 0);
-    var sc = S / Math.max(tgt.w, tgt.h);
+    var sc = S / tgt.w;   // lock to width — matches app square, kills vertical stretch
     gl.uniform2f(pFib.u.sc, sc, sc);
     gl.uniform3f(pFib.u.dive, DIVE[0], DIVE[1], DIVE[2]);
     gl.bindVertexArray(fibVAO); gl.drawArrays(gl.LINES, 0, fibCount);
