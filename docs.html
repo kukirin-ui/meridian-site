@@ -128,7 +128,7 @@ body > .lsn.on small { display: none; }
 <div class="wrap">
   <nav class="toc" id="toc" aria-label="On this page">
     <a href="#what">What it is</a><a href="#apps">The apps</a><a href="#needs">Requirements</a><a href="#start">Getting started</a><a href="#core">No root</a>
-    <a href="#models">Local AI</a><a href="#doctor">Diagnose</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#thanks">Thanks to</a>
+    <a href="#models">Local AI</a><a href="#doctor">Diagnose</a><a href="#aurora">Aurora</a><a href="#deck">Deck &amp; Health</a><a href="#knowledge">Knowledge</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#thanks">Thanks to</a>
   </nav>
   <main>
     <header class="hero">
@@ -199,7 +199,25 @@ termux-setup-storage</pre>
       <ol class="steps"><li><span>Diagnose: read the facts, no changes.</span></li><li><span>Approve: you see the exact command.</span></li><li><span>Fix and verify: it runs, then Doctor checks that it worked and remembers what did.</span></li></ol>
     </section>
 
-    <section class="doc rv" id="privacy"><h2><span class="n">08</span>Privacy</h2>
+    <section class="doc rv" id="aurora"><h2><span class="n">08</span>Aurora</h2>
+      <p>Aurora is Meridian's own voice and assistant. Core makes her on the phone: she speaks (Kokoro, the full model), listens and wakes on her name, with the internet off. When she hears "Aurora" the phone buzzes and shows "Aurora is listening…". In Core's Voice studio you shape her voice, teach her how to say a word (Say it, with Stop), set what she calls you, and see on the Ears page whether she hears you.</p>
+      <p>She is in all five apps. The first time, she introduces herself, asks your name and remembers it. If you want, she shows you around: she checks what is already done on this phone and skips it, rings the button to tap, and moves on when you did it, not when she finished talking. After the tour she stays: say her name, or tap the orb and choose Talk to Aurora.</p>
+      <ul class="dots"><li>She answers "what is this", "what should I do", "repeat", "next", and "I'll continue alone" ("No problem, I'm here if you need anything").</li>
+      <li>Other questions go to Chat's model when it runs on the phone, with what is on your screen and the family's cards. Without a model she says so plainly.</li>
+      <li>She speaks up rarely, once per thing, never while you type: look-alike cards to merge, something in Health that needs you, a benchmark running.</li></ul>
+      <p>Chat's model hears her too. A question about the phone, setup, an error, a running task or the screen goes with her current facts, and "Aurora checked" under the answer shows exactly what she gave it. Say "Aurora, remember that…" and what you know becomes a card from you, which every model treats as your experience.</p>
+    </section>
+    <section class="doc rv" id="deck"><h2><span class="n">09</span>The Deck and Health</h2>
+      <p>The orb is in all five apps. Tap it for the Command deck: search everything on the screen, your cards, the other apps and their pages, what is running, the Knowledge tree and the Flight recorder. Back returns to the deck, and pins you set come first.</p>
+      <p>Health, in Core's settings, is where everything that went wrong anywhere in Meridian shows up, in plain words, with Repair or Leave it. Read only shows; Read-write repairs the safe ones by itself, at most three tries a day each. The Caretaker does upkeep while the phone charges. Core sets itself up: it looks at what Termux already holds before downloading anything, and the Croatian translator is optional.</p>
+      <p>If Android stops an app's screen (usually for lack of memory), the app starts the screen over by itself. When that happens again and again, it shows Safe Mode instead of a frozen screen, with Try again and Close. An internet switch in every app and a master switch in Core keep Meridian offline whenever you want.</p>
+    </section>
+    <section class="doc rv" id="knowledge"><h2><span class="n">10</span>One knowledge</h2>
+      <p>Core keeps the family's knowledge in cards: proven fixes, lessons and facts. Every app reads them, and trust rises only with evidence, written to the Trust Ledger so it can always be traced. Cards that say the same thing are joined by themselves; cards that only look alike wait for you to merge them or keep both.</p>
+      <p>A card comes with its level: tested, from you, or unchecked (a model's guess, which the models see with a warning). NullCloud's Learn makes a card only from a fact that two independent sites state, and Core checks the sources itself before keeping it. A fact from one site stays a source document. Agreeing sources are evidence, not proof.</p>
+      <p>Knowledge outcomes, in Core's settings, show how often cards proved right (confirmations against failures), sandbox results apart, and each app's share. It is a measure of the cards, not of a model's accuracy.</p>
+    </section>
+    <section class="doc rv" id="privacy"><h2><span class="n">11</span>Privacy</h2>
       <ul class="dots">
         <li>No accounts, no analytics, no tracking.</li>
         <li>Chats, learned cards, recipes and settings stay in the apps' storage on the phone.</li>
@@ -209,7 +227,7 @@ termux-setup-storage</pre>
       </ul>
     </section>
 
-    <section class="doc rv" id="faq"><h2><span class="n">09</span>FAQ</h2>
+    <section class="doc rv" id="faq"><h2><span class="n">12</span>FAQ</h2>
       <details><summary>Do I need root?</summary><div>No. Core's helper uses Wireless debugging. A few settings that phone makers lock, such as CPU limits on Samsung, still need root.</div></details>
       <details><summary>Can I download the apps?</summary><div>Not yet. Meridian is not publicly released. If you want to know more, use the contact on the main page.</div></details>
       <details><summary>Which phones does it run on?</summary><div>Android 11 or newer. It is built and tested on a Galaxy S26; other phones should work, but makers lock different settings.</div></details>
@@ -220,12 +238,12 @@ termux-setup-storage</pre>
       <details><summary>What happens to my API keys?</summary><div>They stay on the phone, are sent only to the provider they belong to, and are never included in exports.</div></details>
     </section>
 
-    <section class="doc rv" id="about"><h2><span class="n">10</span>About</h2>
+    <section class="doc rv" id="about"><h2><span class="n">13</span>About</h2>
       <p>Meridian is made by <b>Alen Požun</b>, self-taught, building Android apps and local AI on a phone alone. Before that he worked as an IT technician: custom gaming PCs, servers, repairs and system diagnostics. He designs and directs the apps and builds them with AI coding agents.</p>
       <div class="row"><a class="btn" href="about.html">More about Meridian</a><a class="btn ghost" href="index.html#s-maker">Contact</a></div>
     </section>
 
-    <section class="doc rv" id="thanks"><h2><span class="n">11</span>Thanks to</h2>
+    <section class="doc rv" id="thanks"><h2><span class="n">14</span>Thanks to</h2>
       <p>Meridian stands on these open projects. Thank you to everyone who builds and maintains them.</p>
       <div class="lic">
         <div><b><a href="https://github.com/MuntashirAkon/libadb-android" target="_blank" rel="noopener">libadb-android</a></b><i>Apache-2.0</i><small>Muntashir Al-Islam and contributors. ADB pairing and connection inside Core's helper (used under its Apache-2.0 option).</small></div>
