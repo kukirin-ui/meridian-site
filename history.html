@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Docs: release history</title>
+<meta name="description" content="Every Meridian Family release, newest first: what each version brought. The full history behind What's New.">
+<style>
+:root{--void:#05030c;--ink:#eef3ff;--mute:#9aa6c8;--cyan:#48d8ff;--violet:#b45cff;--glass:rgba(12,10,30,.72);--line:rgba(160,190,255,.16);--display:"Rajdhani","Arial Narrow",system-ui,sans-serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html{background:var(--void)}body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,rgba(180,92,255,.14),transparent),var(--void);color:var(--ink);font:400 16px/1.6 var(--body)}
+a{color:var(--cyan)}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:1080px;margin:0 auto}.brand{color:var(--ink);text-decoration:none;font:700 15px/1 var(--display);letter-spacing:.32em}
+.bar nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}.bar nav a{font:600 12px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;opacity:.85;padding:8px 2px}.bar nav a[aria-current="page"]{color:var(--cyan);opacity:1}
+main{max-width:860px;margin:0 auto;padding:24px 16px 60px}h1,h2,h3{font-family:var(--display);letter-spacing:.02em;line-height:1.1}h1{font-size:clamp(32px,6vw,56px);margin:8px 0}
+.eyebrow{font:600 13px/1 var(--display);letter-spacing:.34em;text-transform:uppercase;color:var(--cyan)}.lead{color:#cfd7f3;max-width:62ch}
+.lines{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.lines a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font:600 13px/1 var(--display);letter-spacing:.14em}
+h2.line{margin:28px 0 10px;font-size:28px}details.v{margin:8px 0;border:1px solid var(--line);border-radius:16px;background:var(--glass)}details.v>summary{cursor:pointer;padding:12px 16px;list-style:none;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+details.v>summary::-webkit-details-marker{display:none}.n{font:700 18px/1 var(--display);color:var(--violet);min-width:5.5em}.d{color:var(--mute);font-size:14px}.k{font:600 11px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.s{flex-basis:100%;color:#cfd7f3;font-size:15px}.body{padding:0 16px 14px}.body h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:14px 0 4px}
+ul.dots{margin:4px 0 8px;padding-left:18px}ul.dots li{margin:4px 0;color:#cfd7f3}.dl{margin:10px 0 0}.wait{color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="index.html">MERIDIAN</a><nav aria-label="Pages"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="showcase.html">Showcase</a><a href="docs.html" aria-current="page">Docs</a><a href="about.html">About</a><a href="whatsnew.html">New</a></nav></header>
+<main>
+<p class="eyebrow">Documentation</p>
+<h1>Release history</h1>
+<p class="lead">Every version of Meridian Family, newest first. What's New shows the newest three releases; everything is kept here, including what dropped off it. Open a version to load its details.</p>
+<nav class="lines" id="lines" aria-label="Release lines"></nav>
+<div id="hist"><p class="wait">Loading the list…</p><noscript><p>The history needs JavaScript to load. It is also in the repository: <a href="https://github.com/kukirin-ui/Clean-Meridian/tree/main/docs/history">docs/history</a>.</p></noscript></div>
+</main>
+<script>
+(function(){
+  var box=document.getElementById("hist"),lines=document.getElementById("lines"),K={stable:"Release",beta:"Beta",internal:"Internal build",prepared:"Prepared"};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function open(d){if(d.dataset.done)return;d.dataset.done="1";var b=d.querySelector(".body");b.textContent="Loading…";
+    fetch("history/"+d.id+".json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){b.innerHTML=j.html;},function(e){b.textContent="Could not load this version ("+e.message+"). Try again.";delete d.dataset.done;});}
+  function show(){if(location.hash){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;open(d);d.scrollIntoView();}}}
+  fetch("history/index.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(ix){
+    box.textContent="";var last="";
+    ix.versions.forEach(function(v){
+      if(v.line!==last){last=v.line;var h=el("h2","line","Meridian "+v.line);h.id="line-"+v.line.replace(/\./g,"-");box.appendChild(h);var a=el("a","",v.line);a.href="#"+h.id;lines.appendChild(a);}
+      var d=el("details","v");d.id=v.id;var s=el("summary");s.appendChild(el("span","n",v.title||v.version));if(v.date)s.appendChild(el("span","d",v.date));s.appendChild(el("span","k",K[v.channel]||v.channel));if(v.lead)s.appendChild(el("span","s",v.lead));
+      d.appendChild(s);d.appendChild(el("div","body"));d.addEventListener("toggle",function(){if(d.open)open(d);});box.appendChild(d);});
+    show();},function(e){box.textContent="The list did not load ("+e.message+"). Reload the page to try again.";});
+  window.addEventListener("hashchange",show);
+})();
+</script>
+</body>
+</html>
