@@ -133,61 +133,58 @@ body > .lsn.on small { display: none; }
 
 <div class="wrap">
   <nav class="toc" id="toc" aria-label="Releases">
-    <a href="#v3013">3.0.13</a><a href="#v3012">3.0.12</a><a href="#v3011">3.0.11</a>
+    <a href="#v3016">3.0.16</a><a href="#v3015">3.0.15</a><a href="#v3014">3.0.1.4</a>
   </nav>
   <main>
     <header class="hero">
       <p class="eyebrow">Meridian Family · what's new</p>
       <h1>What's new</h1>
-      <p class="wn-latestline">Latest: <b>Meridian Family 3.0.13</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
+      <p class="wn-latestline">Latest: <b>Meridian Family 3.0.16</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
       <div class="lsn-slot"><div class="lsn" id="lsn-docs"></div></div>
     </header>
 
-    <section class="doc rv" id="v3013"><h2><span class="n">3.0.13</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+    <section class="doc rv" id="v3016"><h2><span class="n">3.0.16</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+      <p class="wn-date">1 December 2026</p>
+      <p class="wn-k">Highlights</p>
+      <ul class="dots wn-hl">
+        <li><span><b>No more render bleed.</b> While Aurora&#x27;s window is open, the glass cards under it stop sampling the page, so no dark rectangles stay on them. Core&#x27;s playbook card is solid; nothing behind it shows through.</span></li>
+        <li><span><b>Core&#x27;s page stays alive.</b> A new Memory Governor in Core watches the phone&#x27;s memory (normal, low, critical) and keeps Core&#x27;s page as important as Core itself while memory is normal, so Android stops ending the hidden page first. When memory does get low, every family page lets go of what it can rebuild before Android has to step in, and after an end Core waits a moment before it brings its page back.</span></li>
+        <li><span><b>Honest crash reports.</b> When Android ends a page to free memory, the Flight recorder says so in plain words, with the phone&#x27;s free memory at that moment, and &quot;Why did it fail?&quot; explains it instead of guessing unrelated causes.</span></li>
+        <li><span><b>Playbook Lab.</b> The engineering playbooks&#x27; Sandbox check runs in a window you can watch in Parallel: every playbook, its state with a running timer, the code that ran, what it printed, the exit code, what Core kept, and a timed log. Run all, one, or stop.</span></li>
+        <li><span><b>Motion levels, redefined.</b> High: every effect at 60 frames a second. Mid: lighter effects at 60. Low: Mid&#x27;s picture at 30.</span></li>
+      </ul>
+      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.16" target="_blank" rel="noopener">Download 3.0.16 and its checksums</a></p>
+    </section>
+
+    <section class="doc rv" id="v3015"><h2><span class="n">3.0.15</span>Meridian Family</h2>
+      <p class="wn-date">1 December 2026</p>
+      <p class="wn-k">Highlights</p>
+      <ul class="dots wn-hl">
+        <li><span><b>Core guards what it knows.</b> No secret enters the shared knowledge: every learned card is masked on save and sync, and Core refuses one that still holds a secret. A card an app calls &quot;verified&quot; is never Core&#x27;s VERIFIED.</span></li>
+        <li><span><b>Core knows every app.</b> Each app&#x27;s maintainer checks in with Core, and Core judges it from facts it reads itself (installed, updated, crashing, built with the same ports): missing, stale, degraded or active.</span></li>
+        <li><span><b>Repairs say how they ended.</b> Every repair answers PASS, FAIL, UNRESOLVED, BLOCKED or an infrastructure error, with the reason; starting a repair is no longer reported as repaired.</span></li>
+        <li><span><b>Android Lab engineers Android.</b> A new Engineering pane checks device trees, kernel configs, SELinux, init, VINTF, manifests and build files, proposes reviewable diffs, and builds and proves fixes through Repro Lab. Nothing is claimed as tested on a phone unless it was.</span></li>
+        <li><span><b>Aurora hears you again.</b> Her ears and wake word come back after updates and restarts when you wanted them, and the microphone shows that it listens or says why it cannot.</span></li>
+        <li><span><b>Knowledge refreshes on every update.</b> Each update puts Meridian&#x27;s release history into Core, so Aurora can answer what is new.</span></li>
+      </ul>
+      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.15" target="_blank" rel="noopener">Download 3.0.15 and its checksums</a></p>
+    </section>
+
+    <section class="doc rv" id="v3014"><h2><span class="n">3.0.1.4</span>Meridian Family</h2>
       <p class="wn-date">30 November 2026</p>
       <p class="wn-k">Highlights</p>
       <ul class="dots wn-hl">
-        <li><span>Parallel has a new Android Lab page (Home and Tools: Android Lab).</span></li>
-        <li><span>A fix that Meridian&#x27;s library keeps as proven or verified now also becomes a card in Core&#x27;s Knowledge Tree.</span></li>
-        <li><span>The card says how far the fix was checked.</span></li>
-        <li><span>Lessons do not become cards.</span></li>
-        <li><span>In the Knowledge Tree, &quot;Learned on this phone&quot; is shown in cyan instead of orange.</span></li>
+        <li><span><b>Repro Lab keeps evidence you can trust.</b> One family sanitizer masks secrets before anything is logged, shown, exported or sent to Core, and every run is pass, fail or unresolved: a timeout or a runner that did not answer is never a pass.</span></li>
+        <li><span><b>Proven means proven.</b> A fix counts only after the failure was recorded, something changed, and 3 Sandbox runs plus 1 Termux run all passed. Core keeps it as OBSERVED, never as phone-verified.</span></li>
+        <li><span><b>One card per problem.</b> Repro Lab&#x27;s knowledge goes to Core under one stable card that changes in place, and a deleted problem&#x27;s card is retired, not silently removed.</span></li>
+        <li><span><b>Training data from proven fixes.</b> Each proven fix can be exported as one sanitized record (meridian.repro.training.v1): the failure, the files, the repair with its diff and the proof. Nothing is trained automatically.</span></li>
+        <li><span><b>Android Lab runs Repro.</b> A new Repro pane takes a problem through Replay, Recheck, Minimize, the proof, the evidence and the export, with Repro Lab&#x27;s own PASS, FAIL and UNRESOLVED.</span></li>
+        <li><span><b>Calmer under pressure.</b> Minimize stops when the runner keeps failing, and when storage is critical Repro Lab waits instead of writing.</span></li>
       </ul>
-      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.13" target="_blank" rel="noopener">Download 3.0.13 and its checksums</a></p>
+      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.1.4" target="_blank" rel="noopener">Download 3.0.1.4 and its checksums</a></p>
     </section>
 
-    <section class="doc rv" id="v3012"><h2><span class="n">3.0.12</span>Meridian Family</h2>
-      <p class="wn-date">29 November 2026</p>
-      <p class="wn-k">Highlights</p>
-      <ul class="dots wn-hl">
-        <li><span><b>Aurora, your assistant in every app.</b> She introduces herself, learns your name (shared with her voice), shows you around from what is really done on this phone (a ring on the button to tap; a step ends when you did…</span></li>
-        <li><span><b>Chat&#x27;s model hears Aurora.</b> Questions about the phone, setup, an error, a running task or the screen go with her current facts; &quot;Aurora checked&quot; under the answer shows exactly what she gave it.</span></li>
-        <li><span><b>Cards from you.</b> &quot;Aurora, remember that…&quot; becomes a card from the owner, which every model treats as his experience.</span></li>
-        <li><span><b>A fuller voice.</b> Kokoro&#x27;s full model instead of the compressed one, on four cores.</span></li>
-        <li><span><b>Knowledge outcomes in Core.</b> Card confirmations against failures, sandbox results apart, per app; drawn when Settings opens.</span></li>
-        <li><span><b>NullCloud learns from agreement.</b> A fact becomes an ICM card only from two independent sites; Core checks the registrable domains itself and records every decision in the Trust Ledger.</span></li>
-      </ul>
-      <details class="wn-all"><summary>All changes (7)</summary>
-        <ul class="dots"><li><span><b>Aurora, your assistant in every app.</b> She introduces herself, learns your name (shared with her voice), shows you around from what is really done on this phone (a ring on the button to tap; a step ends when you did it), explains what is on the screen, answers through Chat&#x27;s model when it runs, and speaks up rarely: look-alike cards to merge, Health needs you, a benchmark running. Talk to Aurora is in the orb.</span></li><li><span><b>Chat&#x27;s model hears Aurora.</b> Questions about the phone, setup, an error, a running task or the screen go with her current facts; &quot;Aurora checked&quot; under the answer shows exactly what she gave it. The model also gets the tree&#x27;s cards with their status.</span></li><li><span><b>Cards from you.</b> &quot;Aurora, remember that…&quot; becomes a card from the owner, which every model treats as his experience.</span></li><li><span><b>A fuller voice.</b> Kokoro&#x27;s full model instead of the compressed one, on four cores.</span></li><li><span><b>Knowledge outcomes in Core.</b> Card confirmations against failures, sandbox results apart, per app; drawn when Settings opens.</span></li><li><span><b>NullCloud learns from agreement.</b> A fact becomes an ICM card only from two independent sites; Core checks the registrable domains itself and records every decision in the Trust Ledger. One site stays a source document.</span></li><li><span><b>No more frozen screens.</b> When Android stops an app&#x27;s page, every app starts the screen over with a new WebView (twice within 120 s), then shows Safe Mode with Try again and Close; Core too.</span></li></ul>
-      </details>
-      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.12" target="_blank" rel="noopener">Download 3.0.12 and its checksums</a></p>
-    </section>
-
-    <section class="doc rv" id="v3011"><h2><span class="n">3.0.11</span>Meridian Family</h2>
-      <p class="wn-date">29 November 2026</p>
-      <p class="wn-k">Highlights</p>
-      <ul class="dots wn-hl">
-        <li><span><b>Aurora, your assistant in every app.</b> She introduces herself, learns your name, shows you around from what is really done on this phone, explains what is on the screen, and speaks up only when something needs you.</span></li>
-        <li><span><b>Chat&#x27;s model hears Aurora.</b> A question about the phone goes with her current facts, and &quot;Aurora checked&quot; under the answer shows what she gave it.</span></li>
-        <li><span><b>Cards from you.</b> Say &quot;Aurora, remember that…&quot; and what you know becomes a card every model treats as your experience.</span></li>
-        <li><span><b>A fuller voice.</b> Aurora speaks with Kokoro&#x27;s full model.</span></li>
-        <li><span><b>Knowledge outcomes in Core.</b> How often the family&#x27;s cards proved right, with sandbox results apart and each app&#x27;s share.</span></li>
-        <li><span><b>NullCloud learns from agreement.</b> A fact becomes a card only when two independent sites state it, and Core checks the sources itself.</span></li>
-      </ul>
-      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.11" target="_blank" rel="noopener">Download 3.0.11 and its checksums</a></p>
-    </section>
-
-    <p class="wn-older"><a href="https://github.com/kukirin-ui/meridian-releases/releases" target="_blank" rel="noopener">Older releases are on GitHub</a></p>
+    <p class="wn-older"><a href="history.html">Every earlier release is in Documentation: Release history</a> · <a href="https://github.com/kukirin-ui/meridian-releases/releases" target="_blank" rel="noopener">downloads on GitHub</a></p>
 </main>
 </div>
 <footer><nav aria-label="Footer"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="showcase.html">Showcase</a><a href="about.html">About</a><a href="#top" onclick="scrollTo(0,0);return false">Back to the top</a></nav>Meridian Family · © 2026 Alen Požun · Built on a phone</footer>
