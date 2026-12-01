@@ -133,17 +133,31 @@ body > .lsn.on small { display: none; }
 
 <div class="wrap">
   <nav class="toc" id="toc" aria-label="Releases">
-    <a href="#v3016">3.0.16</a><a href="#v3015">3.0.15</a><a href="#v3014">3.0.1.4</a>
+    <a href="#v3017">3.0.17</a><a href="#v3016">3.0.16</a><a href="#v3015">3.0.15</a>
   </nav>
   <main>
     <header class="hero">
       <p class="eyebrow">Meridian Family · what's new</p>
       <h1>What's new</h1>
-      <p class="wn-latestline">Latest: <b>Meridian Family 3.0.16</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
+      <p class="wn-latestline">Latest: <b>Meridian Family 3.0.17</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
       <div class="lsn-slot"><div class="lsn" id="lsn-docs"></div></div>
     </header>
 
-    <section class="doc rv" id="v3016"><h2><span class="n">3.0.16</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+    <section class="doc rv" id="v3017"><h2><span class="n">3.0.17</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+      <p class="wn-date">1 December 2026</p>
+      <p class="wn-k">Highlights</p>
+      <ul class="dots wn-hl">
+        <li><span><b>Motion On, smooth again.</b> The living background no longer freezes the screen every two seconds. It was reading the theme&#x27;s colour every 2 s in a way that made the WebView work out the style of the whole page again; on a long page, like the Fixer&#x27;s output, that took long enough to drop frames. The colour is now read only when the theme or the accent changes. All five apps.</span></li>
+        <li><span><b>Aurora and the Deck in one drawer.</b> Both orbs live in a drawer on the right edge, always in the same place, on every page and in every app. Its tab opens and closes it; closed, the tab shows a dot while work runs or something waits. They no longer move with a scroll, a sheet or her card.</span></li>
+        <li><span><b>A lighter Deck orb.</b> While work runs, a serpent of light chases its own tail along the orb&#x27;s edge. The compositor turns it, so it stays smooth while the Fixer is busy.</span></li>
+        <li><span><b>The Fixer has its own page.</b> Diagnose is now called the Fixer, and its page is the Fixer alone: the Generator and Forge moved to Labs.</span></li>
+        <li><span><b>Labs.</b> A new entry in Parallel&#x27;s bottom bar (Files moved into Tools): Reproduce (Repro Lab), Engineer (the Android Engineering Engine), Generate, Material and Library in one page. One target bar on every tab says what is tested: the phone, Android, kernel, chip, vendor build, Termux, the sandbox session and the component you chose.</span></li>
+        <li><span><b>Your own material, in a sandbox.</b> Bring in kernel sources, vendor files, system images, repositories, configs and patches by their path. Labs checks the size, copies them into the session&#x27;s sandbox with a SHA-256, and lets you inspect, replace or remove them; the originals are only read. Sliders set the sandbox size limit, the time per command and how much Inspect shows.</span></li>
+      </ul>
+      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.17" target="_blank" rel="noopener">Download 3.0.17 and its checksums</a></p>
+    </section>
+
+    <section class="doc rv" id="v3016"><h2><span class="n">3.0.16</span>Meridian Family</h2>
       <p class="wn-date">1 December 2026</p>
       <p class="wn-k">Highlights</p>
       <ul class="dots wn-hl">
@@ -168,20 +182,6 @@ body > .lsn.on small { display: none; }
         <li><span><b>Knowledge refreshes on every update.</b> Each update puts Meridian&#x27;s release history into Core, so Aurora can answer what is new.</span></li>
       </ul>
       <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.15" target="_blank" rel="noopener">Download 3.0.15 and its checksums</a></p>
-    </section>
-
-    <section class="doc rv" id="v3014"><h2><span class="n">3.0.1.4</span>Meridian Family</h2>
-      <p class="wn-date">30 November 2026</p>
-      <p class="wn-k">Highlights</p>
-      <ul class="dots wn-hl">
-        <li><span><b>Repro Lab keeps evidence you can trust.</b> One family sanitizer masks secrets before anything is logged, shown, exported or sent to Core, and every run is pass, fail or unresolved: a timeout or a runner that did not answer is never a pass.</span></li>
-        <li><span><b>Proven means proven.</b> A fix counts only after the failure was recorded, something changed, and 3 Sandbox runs plus 1 Termux run all passed. Core keeps it as OBSERVED, never as phone-verified.</span></li>
-        <li><span><b>One card per problem.</b> Repro Lab&#x27;s knowledge goes to Core under one stable card that changes in place, and a deleted problem&#x27;s card is retired, not silently removed.</span></li>
-        <li><span><b>Training data from proven fixes.</b> Each proven fix can be exported as one sanitized record (meridian.repro.training.v1): the failure, the files, the repair with its diff and the proof. Nothing is trained automatically.</span></li>
-        <li><span><b>Android Lab runs Repro.</b> A new Repro pane takes a problem through Replay, Recheck, Minimize, the proof, the evidence and the export, with Repro Lab&#x27;s own PASS, FAIL and UNRESOLVED.</span></li>
-        <li><span><b>Calmer under pressure.</b> Minimize stops when the runner keeps failing, and when storage is critical Repro Lab waits instead of writing.</span></li>
-      </ul>
-      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.1.4" target="_blank" rel="noopener">Download 3.0.1.4 and its checksums</a></p>
     </section>
 
     <p class="wn-older"><a href="history.html">Every earlier release is in Documentation: Release history</a> · <a href="https://github.com/kukirin-ui/meridian-releases/releases" target="_blank" rel="noopener">downloads on GitHub</a></p>
