@@ -133,17 +133,45 @@ body > .lsn.on small { display: none; }
 
 <div class="wrap">
   <nav class="toc" id="toc" aria-label="Releases">
-    <a href="#v3017">3.0.17</a><a href="#v3016">3.0.16</a><a href="#v3015">3.0.15</a>
+    <a href="#v3030">3.0.30</a><a href="#v3018">3.0.18</a><a href="#v3017">3.0.17</a>
   </nav>
   <main>
     <header class="hero">
       <p class="eyebrow">Meridian Family · what's new</p>
       <h1>What's new</h1>
-      <p class="wn-latestline">Latest: <b>Meridian Family 3.0.17</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
+      <p class="wn-latestline">Latest: <b>Meridian Family 3.0.30</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
       <div class="lsn-slot"><div class="lsn" id="lsn-docs"></div></div>
     </header>
 
-    <section class="doc rv" id="v3017"><h2><span class="n">3.0.17</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+    <section class="doc rv" id="v3030"><h2><span class="n">3.0.30</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+      <p class="wn-date">2 December 2026</p>
+      <p class="wn-k">Highlights</p>
+      <ul class="dots wn-hl">
+        <li><span><b>Core routes every model job.</b> One table says which model server does what: 8080 Chat&#x27;s main model, 8081 helper, 8082 judge (any model size now, the 1.5B limit is gone), 8083 NullCloud&#x27;s own. Apps ask Core for a job, never a port, and Core picks the server and records why.</span></li>
+        <li><span><b>The Fixer keeps its models.</b> The Fixer&#x27;s lines, the Forge and Recipes keep their own server as before. Reading, writing and Aurora&#x27;s answers take the first free server in order 8080, 8081, 8082, 8083; a failed one is skipped for a minute, and with none left the work goes on without a model.</span></li>
+        <li><span><b>NullCloud works without a model.</b> It reads a page without a model (the page&#x27;s key sentences) and sends Core a card of 3 to 5 questions and answers with its source and how it was made. Core keeps a card only when every answer is in its source. Its own model server moved to 8083.</span></li>
+        <li><span><b>NullCloud&#x27;s Studio understands a sentence.</b> Type &quot;learn about solar panels&quot;, &quot;write a blog about Termux&quot; or &quot;scrape a link 2 levels deep&quot; and tap Go: it picks the function by your words, no model needed, and says which part needs one.</span></li>
+        <li><span><b>Online models are off for now.</b> Chat&#x27;s online answers and teacher, and every other app&#x27;s online requests, stop with one clear line. Your keys and provider settings are kept.</span></li>
+        <li><span><b>No part of an app can be silently off.</b> The build stops when a script ships that nothing loads. Every page notes any script that did not start, and Core&#x27;s app list shows that app with the part named.</span></li>
+      </ul>
+      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.30" target="_blank" rel="noopener">Download 3.0.30 and its checksums</a></p>
+    </section>
+
+    <section class="doc rv" id="v3018"><h2><span class="n">3.0.18</span>Meridian Family</h2>
+      <p class="wn-date">1 December 2026</p>
+      <p class="wn-k">Highlights</p>
+      <ul class="dots wn-hl">
+        <li><span><b>Labs tests the phone.</b> A new Test tab, first in Labs, finds every test that fits what you pick (this phone, your imported material or a fetched source) and runs them all. Each result has a status (PASS, FAIL, BLOCKED, NOT TESTED, UNKNOWN) and the evidence behind it (DEVICE, HOST, SOURCE). Nothing passes without its output kept with it.</span></li>
+        <li><span><b>The phone, read through Meridian Core.</b> Treble, verified boot, SELinux mode and denials, loaded kernel modules, the kernel&#x27;s common-kernel branch, every HAL the vendor declares against what is really registered (a follow-up tells a lazy HAL from a broken one), init services stuck restarting, crashes and ANRs. What needs root or a runner says so: BLOCKED, with the reason.</span></li>
+        <li><span><b>Your material, checked.</b> Archives are unpacked in the sandbox. A kernel tree is compared with the running kernel and its arm64 defconfigs are listed; init .rc, SELinux, VINTF and Android.bp files go through Android Lab&#x27;s parsers; vendor libraries and binaries are checked for missing libraries and the wrong architecture; .ko modules for a vermagic that matches the running kernel; and your tree is compared with the Android Common Kernel.</span></li>
+        <li><span><b>Library sources tested.</b> Test this source: the branch exists on the server, the license file says what the Library claims, and the fetched objects are intact.</span></li>
+        <li><span><b>Android Auto feed.</b> Runs the tests again and again. Each cycle finds new tests (new material, a fetched source, a new access level) and marks a PASS that turns FAIL as a regression and a FAIL that turns PASS as fixed.</span></li>
+        <li><span><b>Readings and reports.</b> CPU, GPU and battery temperature and RAM come from Meridian Core, the one reader. Labs also shows its sandbox size and the free space, writes a report for every run (report.md and report.json in the session) and removes old sessions when you ask.</span></li>
+      </ul>
+      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.18" target="_blank" rel="noopener">Download 3.0.18 and its checksums</a></p>
+    </section>
+
+    <section class="doc rv" id="v3017"><h2><span class="n">3.0.17</span>Meridian Family</h2>
       <p class="wn-date">1 December 2026</p>
       <p class="wn-k">Highlights</p>
       <ul class="dots wn-hl">
@@ -155,33 +183,6 @@ body > .lsn.on small { display: none; }
         <li><span><b>Your own material, in a sandbox.</b> Bring in kernel sources, vendor files, system images, repositories, configs and patches by their path. Labs checks the size, copies them into the session&#x27;s sandbox with a SHA-256, and lets you inspect, replace or remove them; the originals are only read. Sliders set the sandbox size limit, the time per command and how much Inspect shows.</span></li>
       </ul>
       <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.17" target="_blank" rel="noopener">Download 3.0.17 and its checksums</a></p>
-    </section>
-
-    <section class="doc rv" id="v3016"><h2><span class="n">3.0.16</span>Meridian Family</h2>
-      <p class="wn-date">1 December 2026</p>
-      <p class="wn-k">Highlights</p>
-      <ul class="dots wn-hl">
-        <li><span><b>No more render bleed.</b> While Aurora&#x27;s window is open, the glass cards under it stop sampling the page, so no dark rectangles stay on them. Core&#x27;s playbook card is solid; nothing behind it shows through.</span></li>
-        <li><span><b>Core&#x27;s page stays alive.</b> A new Memory Governor in Core watches the phone&#x27;s memory (normal, low, critical) and keeps Core&#x27;s page as important as Core itself while memory is normal, so Android stops ending the hidden page first. When memory does get low, every family page lets go of what it can rebuild before Android has to step in, and after an end Core waits a moment before it brings its page back.</span></li>
-        <li><span><b>Honest crash reports.</b> When Android ends a page to free memory, the Flight recorder says so in plain words, with the phone&#x27;s free memory at that moment, and &quot;Why did it fail?&quot; explains it instead of guessing unrelated causes.</span></li>
-        <li><span><b>Playbook Lab.</b> The engineering playbooks&#x27; Sandbox check runs in a window you can watch in Parallel: every playbook, its state with a running timer, the code that ran, what it printed, the exit code, what Core kept, and a timed log. Run all, one, or stop.</span></li>
-        <li><span><b>Motion levels, redefined.</b> High: every effect at 60 frames a second. Mid: lighter effects at 60. Low: Mid&#x27;s picture at 30.</span></li>
-      </ul>
-      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.16" target="_blank" rel="noopener">Download 3.0.16 and its checksums</a></p>
-    </section>
-
-    <section class="doc rv" id="v3015"><h2><span class="n">3.0.15</span>Meridian Family</h2>
-      <p class="wn-date">1 December 2026</p>
-      <p class="wn-k">Highlights</p>
-      <ul class="dots wn-hl">
-        <li><span><b>Core guards what it knows.</b> No secret enters the shared knowledge: every learned card is masked on save and sync, and Core refuses one that still holds a secret. A card an app calls &quot;verified&quot; is never Core&#x27;s VERIFIED.</span></li>
-        <li><span><b>Core knows every app.</b> Each app&#x27;s maintainer checks in with Core, and Core judges it from facts it reads itself (installed, updated, crashing, built with the same ports): missing, stale, degraded or active.</span></li>
-        <li><span><b>Repairs say how they ended.</b> Every repair answers PASS, FAIL, UNRESOLVED, BLOCKED or an infrastructure error, with the reason; starting a repair is no longer reported as repaired.</span></li>
-        <li><span><b>Android Lab engineers Android.</b> A new Engineering pane checks device trees, kernel configs, SELinux, init, VINTF, manifests and build files, proposes reviewable diffs, and builds and proves fixes through Repro Lab. Nothing is claimed as tested on a phone unless it was.</span></li>
-        <li><span><b>Aurora hears you again.</b> Her ears and wake word come back after updates and restarts when you wanted them, and the microphone shows that it listens or says why it cannot.</span></li>
-        <li><span><b>Knowledge refreshes on every update.</b> Each update puts Meridian&#x27;s release history into Core, so Aurora can answer what is new.</span></li>
-      </ul>
-      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.15" target="_blank" rel="noopener">Download 3.0.15 and its checksums</a></p>
     </section>
 
     <p class="wn-older"><a href="history.html">Every earlier release is in Documentation: Release history</a> · <a href="https://github.com/kukirin-ui/meridian-releases/releases" target="_blank" rel="noopener">downloads on GitHub</a></p>
