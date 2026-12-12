@@ -128,7 +128,7 @@ body > .lsn.on small { display: none; }
 <div class="wrap">
   <nav class="toc" id="toc" aria-label="On this page">
     <a href="#what">What it is</a><a href="#apps">The apps</a><a href="#needs">Requirements</a><a href="#start">Getting started</a><a href="#core">No root</a>
-    <a href="#models">Local AI</a><a href="#doctor">Diagnose</a><a href="#aurora">Aurora</a><a href="#deck">Deck &amp; Health</a><a href="#knowledge">Knowledge</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#thanks">Thanks to</a>
+    <a href="#models">Local AI</a><a href="#doctor">Fixer &amp; Labs</a><a href="#aurora">Aurora</a><a href="#deck">Deck &amp; Health</a><a href="#knowledge">Knowledge</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#thanks">Thanks to</a>
   </nav>
   <main>
     <header class="hero">
@@ -175,7 +175,7 @@ body > .lsn.on small { display: none; }
 mkdir -p ~/.termux ~/models
 echo 'allow-external-apps=true' &gt;&gt; ~/.termux/termux.properties &amp;&amp; termux-reload-settings
 termux-setup-storage</pre>
-      <div class="note warn">The apps are not publicly released yet. This page explains how Meridian works; there are no downloads here.</div>
+      <div class="note">Download the five apps from the <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">latest release</a>. On first start Core sets up Termux for you: it installs what is missing and keeps what you already have. The block above is only for setting it up by hand.</div>
     </section>
 
     <section class="doc rv" id="core"><h2><span class="n">05</span>How Core works without root</h2>
@@ -189,14 +189,16 @@ termux-setup-storage</pre>
 
     <section class="doc rv" id="models"><h2><span class="n">06</span>Local AI with llama.cpp</h2>
       <p>Chat runs models on the phone through llama.cpp in Termux. Put GGUF models in <code>~/models</code>; Chat starts <code>llama-server</code> on <code>127.0.0.1:8080</code> when you pick one. Nothing leaves the phone.</p>
-      <p>You can also use an online provider with your own key. Web search works without a key through DuckDuckGo; Brave or Google search use your own key if you add one.</p>
+      <p>Chat's Tweaks give every model its own window with its state and live log, and Auto-tweak finds the fastest setup for your phone's chip. Model Lab and the Meridian Index measure which model is better at what, on your phone.</p>
+      <p>You can also use an online provider with your own key. Web search works without a key through DuckDuckGo; Brave search uses your own key if you add one.</p>
       <div class="note">Small instruct models in Q4 or Q8 are the best start on a phone. Bigger models answer better but need more RAM and get slower.</div>
     </section>
 
-    <section class="doc rv" id="doctor"><h2><span class="n">07</span>Diagnose</h2>
-      <p>Paste an error, a command or a piece of code into Parallel's Diagnose. It sorts the problem into one of 17 kinds (missing tools, permissions, storage, memory, network, versions, builds, configuration, git, crashes, local models and more), runs read-only checks in Termux, and explains the likely cause with its evidence and how sure it is. Then it offers fixes, from looking closer to repairing. A fix runs only after you approve it, and a failed check sends it back to the diagnosis. Code is checked with the real tools in Termux: Python, JavaScript, C, C++, shell, JSON, YAML, TOML, .env and SQL.</p>
+    <section class="doc rv" id="doctor"><h2><span class="n">07</span>The Fixer, Code and Labs</h2>
+      <p>Paste an error, a command or a piece of code into Parallel's Fixer. It sorts the problem into one of 17 kinds (missing tools, permissions, storage, memory, network, versions, builds, configuration, git, crashes, local models and more), runs read-only checks in Termux, and explains the likely cause with its evidence and how sure it is. Then it offers fixes, from looking closer to repairing. A fix runs only after you approve it, and a failed check sends it back to the diagnosis. Code is checked with the real tools in Termux: Python, JavaScript, C, C++, shell, JSON, YAML, TOML, .env and SQL.</p>
       <p>It was tested on 240 failures collected from GitHub issues, Stack Overflow, documentation and forums. On the 203 with real copied output: 175 right, 18 partly right, none confidently wrong.</p>
       <ol class="steps"><li><span>Diagnose: read the facts, no changes.</span></li><li><span>Approve: you see the exact command.</span></li><li><span>Fix and verify: it runs, then Doctor checks that it worked and remembers what did.</span></li></ol>
+      <p><b>Code on request</b> writes a program from a sentence: the specification, tests first, then the code, checked in Parallel's Sandbox until every test passes. <b>Labs</b> tests the phone itself (kernel, SELinux, HALs, services), checks your own Android material, and builds Android parts the Fixer's way.</p>
     </section>
 
     <section class="doc rv" id="aurora"><h2><span class="n">08</span>Aurora</h2>
@@ -229,7 +231,7 @@ termux-setup-storage</pre>
 
     <section class="doc rv" id="faq"><h2><span class="n">12</span>FAQ</h2>
       <details><summary>Do I need root?</summary><div>No. Core's helper uses Wireless debugging. A few settings that phone makers lock, such as CPU limits on Samsung, still need root.</div></details>
-      <details><summary>Can I download the apps?</summary><div>Not yet. Meridian is not publicly released. If you want to know more, use the contact on the main page.</div></details>
+      <details><summary>Can I download the apps?</summary><div>Yes. All five apps are in the <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">latest release</a> on GitHub, signed by one certificate. Install Core first.</div></details>
       <details><summary>Which phones does it run on?</summary><div>Android 11 or newer. It is built and tested on a Galaxy S26; other phones should work, but makers lock different settings.</div></details>
       <details><summary>Does it work offline?</summary><div>Yes, with local models in Termux. Online providers and web search need internet.</div></details>
       <details><summary>Why five apps instead of one?</summary><div>Each app does one job with only the permissions it needs, and they can update separately. Core joins them into one system.</div></details>
