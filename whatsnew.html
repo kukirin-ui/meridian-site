@@ -133,17 +133,31 @@ body > .lsn.on small { display: none; }
 
 <div class="wrap">
   <nav class="toc" id="toc" aria-label="Releases">
-    <a href="#v401">4.0.1</a><a href="#v400">4.0.0</a><a href="#v3039">3.0.39</a>
+    <a href="#v402">4.0.2</a><a href="#v401">4.0.1</a><a href="#v400">4.0.0</a>
   </nav>
   <main>
     <header class="hero">
       <p class="eyebrow">Meridian Family · what's new</p>
       <h1>What's new</h1>
-      <p class="wn-latestline">Latest: <b>Meridian Family 4.0.1</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
+      <p class="wn-latestline">Latest: <b>Meridian Family 4.0.2</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
       <div class="lsn-slot"><div class="lsn" id="lsn-docs"></div></div>
     </header>
 
-    <section class="doc rv" id="v401"><h2><span class="n">4.0.1</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+    <section class="doc rv" id="v402"><h2><span class="n">4.0.2</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+      <p class="wn-date">14 December 2026</p>
+      <p class="wn-k">Highlights</p>
+      <ul class="dots wn-hl">
+        <li><span><b>Knowledge opens again.</b> Core&#x27;s database library needed Kotlin&#x27;s small runtime, which was missing; the Knowledge page answered with an error.</span></li>
+        <li><span><b>The whole screen.</b> With the bars hidden, the page reaches the top edge instead of stopping under the camera.</span></li>
+        <li><span><b>Pages keep their place.</b> Core redraws a page every few seconds; it no longer jumps back to the top, so Boot and the others scroll.</span></li>
+        <li><span><b>The light no longer blinks.</b> A redrawn box&#x27;s light joins the others before it is shown.</span></li>
+        <li><span><b>One menu in Core.</b> The bottom menu repeated the top tabs and is gone; Health&#x27;s items lost their yellow edge; Setup&#x27;s rows keep clear of their line.</span></li>
+        <li><span><b>Pairing reports instead of closing.</b> A failure inside pairing is shown in the notification instead of ending Core.</span></li>
+      </ul>
+      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.0.2" target="_blank" rel="noopener">Download 4.0.2 and its checksums</a></p>
+    </section>
+
+    <section class="doc rv" id="v401"><h2><span class="n">4.0.1</span>Meridian Family</h2>
       <p class="wn-date">14 December 2026</p>
       <p class="wn-k">Highlights</p>
       <ul class="dots wn-hl">
@@ -172,22 +186,6 @@ body > .lsn.on small { display: none; }
         <li><span><b>The Fixer in three tabs.</b> Fix, Reproduce and Recipes on one page: keep a failure as a package that runs again, prove the fix, and turn what worked into a recipe that is safe to run again.</span></li>
       </ul>
       <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.0.0" target="_blank" rel="noopener">Download 4.0.0 and its checksums</a></p>
-    </section>
-
-    <section class="doc rv" id="v3039"><h2><span class="n">3.0.39</span>Meridian Family</h2>
-      <p class="wn-date">8 December 2026</p>
-      <p class="wn-k">Highlights</p>
-      <ul class="dots wn-hl">
-        <li><span><b>Tweaks, rebuilt around your models.</b> Every model gets its own window: its model, its state and its live log. Windows move, resize, shrink to a chip, and several stay open at once.</span></li>
-        <li><span><b>Settings in five clear places.</b> Ports, llama.cpp, Auto-tweak, Pipeline and Guard, each on one screen, every option with one sentence.</span></li>
-        <li><span><b>Each model runs its own build.</b> A model starts with the llama.cpp build and settings made for it, so changing one never touches another.</span></li>
-        <li><span><b>Mixture-of-experts models.</b> Chat runs MoE models: it checks what fits in real RAM, and Auto-tweak places the experts.</span></li>
-        <li><span><b>Search by meaning as one system,</b> with its own embedding and reranker models, its own settings and an On/Off switch.</span></li>
-        <li><span><b>Smoothness in Core&#x27;s Settings.</b> Measures the page for 20 seconds: frames, late frames, GPU and drawing size.</span></li>
-        <li><span><b>The Knowledge tree inside Core,</b> with Core&#x27;s learning systems shown live.</span></li>
-        <li><span><b>A calmer Chat start:</b> a still background and shortcuts instead of the welcome screen.</span></li>
-      </ul>
-      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v3.0.39" target="_blank" rel="noopener">Download 3.0.39 and its checksums</a></p>
     </section>
 
     <p class="wn-older"><a href="history.html">Every earlier release is in Documentation: Release history</a> · <a href="https://github.com/kukirin-ui/meridian-releases/releases" target="_blank" rel="noopener">downloads on GitHub</a></p>
