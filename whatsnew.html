@@ -133,18 +133,32 @@ body > .lsn.on small { display: none; }
 
 <div class="wrap">
   <nav class="toc" id="toc" aria-label="Releases">
-    <a href="#v406">4.0.6</a><a href="#v405">4.0.5</a><a href="#v404">4.0.4</a>
+    <a href="#v407">4.0.7</a><a href="#v406">4.0.6</a><a href="#v405">4.0.5</a>
   </nav>
   <main>
     <header class="hero">
       <p class="eyebrow">Meridian Family · what's new</p>
       <h1>What's new</h1>
-      <p class="wn-latestline">Latest: <b>Meridian Family 4.0.6</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
+      <p class="wn-latestline">Latest: <b>Meridian Family 4.0.7</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
       <div class="lsn-slot"><div class="lsn" id="lsn-docs"></div></div>
     </header>
 
-    <section class="doc rv" id="v406"><h2><span class="n">4.0.6</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+    <section class="doc rv" id="v407"><h2><span class="n">4.0.7</span>Meridian Family <em class="wn-latest">Latest</em></h2>
       <p class="wn-date">21 December 2026</p>
+      <p class="wn-k">Highlights</p>
+      <ul class="dots wn-hl">
+        <li><span><b>Core Setup runs end to end.</b> Fixed setup inventory parsing and added a clean fallback to Termux&#x27;s installed `llama-server` when a prebuilt engine entry is not published yet, so Run setup no longer stalls silently.</span></li>
+        <li><span><b>Clear setup errors, progress, and mobile-data option.</b> Setup now shows live progress bars for active steps, surfaces exact error and failure details, and offers a Download on mobile data button when a download is waiting for Wi-Fi.</span></li>
+        <li><span><b>Numbered manual setup order.</b> Setup steps 1 to 7 are now numbered and marked Required or Optional so anyone installing parts by hand knows what comes first, while Install all still handles everything in one tap.</span></li>
+        <li><span><b>Chat search port 8084 UI fixed.</b> Matched both `embed`/`embedding` and `rerank`/`reranker` port roles, and tapping Its settings now minimizes the floating port window cleanly.</span></li>
+        <li><span><b>Aurora knows the full setup flow.</b> Updated Aurora&#x27;s built-in manual with the numbered setup order, Required vs Optional breakdown, Install all, and port 8084/8086 troubleshooting.</span></li>
+        <li><span><b>Self-Test and storage polish.</b> Fixed Self-Test app launch rotation, mid-step Stop and undo handling, Core-only `qa.top`, and the storage card.</span></li>
+      </ul>
+      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.0.7" target="_blank" rel="noopener">Download 4.0.7 and its checksums</a></p>
+    </section>
+
+    <section class="doc rv" id="v406"><h2><span class="n">4.0.6</span>Meridian Family</h2>
+      <p class="wn-date">20 December 2026</p>
       <p class="wn-k">Highlights</p>
       <ul class="dots wn-hl">
         <li><span><b>Connect Termux in one tap.</b> In Core, Connect Termux copies one line and opens Termux: tap, Paste, Enter, and Termux brings you back to Core, which checks the link and goes on with Setup by itself. With Core on the phone the other apps leave this to Core.</span></li>
@@ -163,22 +177,6 @@ body > .lsn.on small { display: none; }
         <li><span><b>Meridian tests itself.</b> Core&#x27;s Self-Test opens Chat and Parallel, taps and types like a person, asks a question, diagnoses a fixed error, and writes a report with PASS, FAIL or BLOCKED for every step, with the screen and the log of anything that failed, to Download/Meridian.</span></li>
       </ul>
       <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.0.5" target="_blank" rel="noopener">Download 4.0.5 and its checksums</a></p>
-    </section>
-
-    <section class="doc rv" id="v404"><h2><span class="n">4.0.4</span>Meridian Family</h2>
-      <p class="wn-date">20 December 2026</p>
-      <p class="wn-k">Highlights</p>
-      <ul class="dots wn-hl">
-        <li><span><b>A coding agent that proves its work.</b> Before it changes anything, Parallel&#x27;s Coder writes a small program that shows the problem and must fail; the change is done only when that program and the project&#x27;s own check pass.</span></li>
-        <li><span><b>Fixes without asking a model.</b> Fixes learned from earlier proven fixes are tried first, each checked and put back unless it works; then the model writes three fixes at once and the checks pick the one that holds.</span></li>
-        <li><span><b>It reads code like an engineer.</b> The project map puts the most used files first, files open at the most suspect line, and tests and the files that check the work are never weakened to make a run pass.</span></li>
-        <li><span><b>See the work happen.</b> Every engine&#x27;s work is drawn live as a molecule: each stage a ball, what it holds around it, green for what passed and red for what failed.</span></li>
-        <li><span><b>Reverse engineering in the Coder.</b> It opens an APK, a JAR or a compiled program in your project, shows its parts, libraries and functions, and turns an APK back into Java sources it can read and fix.</span></li>
-        <li><span><b>The Coder learns overnight.</b> Turn on &quot;The Coder takes what the Fixer did not fix&quot;: cases the Fixer cannot repair go to the whole Coder, and only what the sandbox proves becomes a card.</span></li>
-        <li><span><b>Aurora fills in the work.</b> Ask her for something and it arrives typed in where it belongs: the Coder, the Fixer, Media, Labs or NullCloud. A correction you give her counts in every app.</span></li>
-        <li><span><b>Setup says what is on your phone.</b> The setup report ends with every part&#x27;s state and which model ports answer, and the Coder&#x27;s optional tools install in one tap.</span></li>
-      </ul>
-      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.0.4" target="_blank" rel="noopener">Download 4.0.4 and its checksums</a></p>
     </section>
 
     <p class="wn-older"><a href="history.html">Every earlier release is in Documentation: Release history</a> · <a href="https://github.com/kukirin-ui/meridian-releases/releases" target="_blank" rel="noopener">downloads on GitHub</a></p>
