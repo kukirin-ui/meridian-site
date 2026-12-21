@@ -134,7 +134,7 @@ body > .lsn.on small { display: none; }
     <header class="hero">
       <p class="eyebrow">Meridian Family · docs</p>
       <h1>How Meridian works</h1>
-      <p>Five Android apps that turn a phone into an AI workstation: models on the phone, Termux with a co-pilot, performance controls and a knowledge cloud, connected through one hub. Built and run entirely on a phone.</p>
+      <p>Five modular GPLv3 Android apps that turn an Android 11+ phone into an engineering workbench: AVF Linux VM, on-phone APK builds, sandbox-verified Fixer, deterministic Media Engine, hardware telemetry, research studio, and optional local AI. No root, no PC.</p>
       <div class="lsn-slot"><div class="lsn" id="lsn-docs"></div></div>
     </header>
 
@@ -145,11 +145,11 @@ body > .lsn.on small { display: none; }
 
     <section class="doc rv" id="apps"><h2><span class="n">02</span>The five apps</h2>
       <div class="apps">
-        <div class="app" style="--c:#f2b85a"><b>Core</b><span>The hub. Shared data, the activity log, and the ADB helper that lets the family change settings without root.</span></div>
-        <div class="app" style="--c:#a87cff"><b>Chat</b><span>AI on the phone: local models through llama.cpp in Termux, or a provider you choose. Learned cards, recipes, and plans Parallel can run.</span></div>
-        <div class="app" style="--c:#ff7a3d"><b>Gaming</b><span>Live CPU cluster and GPU clocks, clock profiles, heat guard and RAM release. Every value is read back, so you see what the phone really did.</span></div>
-        <div class="app" style="--c:#4c9bff"><b>Parallel</b><span>Termux with a co-pilot: one-tap plans, a console that fixes known errors, file tools, and Meridian Doctor.</span></div>
-        <div class="app" style="--c:#2dd4bf"><b>NullCloud</b><span>Share a link or paste text: a summary, the steps or answers to your question, kept for the rest of the family.</span></div>
+        <div class="app" style="--c:#f2b85a"><b>Core</b><span>Shared resource governor, sealed Trust Ledger, persistent Termux job runner, Self-Test, and protected rootless Wireless Debugging helper.</span></div>
+        <div class="app" style="--c:#a87cff"><b>Chat</b><span>Optional local GGUF (llama.cpp), LiteRT-LM (NPU/GPU/CPU), or user-supplied API keys, ~3,500 knowledge cards, offline translation, and Aurora voice router.</span></div>
+        <div class="app" style="--c:#ff7a3d"><b>Gaming</b><span>Live CPU cluster, GPU, thermal, battery, and network telemetry via Core, thermal-cutoff benchmarks, Game Bubble FPS overlay, and per-game profiles.</span></div>
+        <div class="app" style="--c:#4c9bff"><b>Parallel</b><span>Android Lab (AVF Alpine Linux VM, on-phone APK builds, HAL/SELinux/kernel testing, GitHub KVM runner), 12-language sandbox Fixer, fails-first Coder, Forge, and deterministic Media Engine.</span></div>
+        <div class="app" style="--c:#2dd4bf"><b>NullCloud</b><span>Local-first Research Studio: public HTTPS and PDF fetching gated by a master internet switch, Morning Radar, and two-source verified knowledge cards.</span></div>
       </div>
     </section>
 
@@ -160,7 +160,7 @@ body > .lsn.on small { display: none; }
         <li>Developer options with Wireless debugging, for Core's helper. No root.</li>
         <li>For local AI: enough free RAM and storage for the model you pick. Small models (about 1 to 2 GB) run on most recent phones.</li>
       </ul>
-      <p>Built and tested on a Samsung Galaxy S26. Samsung and other makers lock some settings even for the helper, so a few controls need root on those phones.</p>
+      <p>Built and tested directly on Android 11+ hardware in Termux. Some OEMs restrict specific low-level settings even for the shell helper, so those few controls depend on device policy.</p>
     </section>
 
     <section class="doc rv" id="start"><h2><span class="n">04</span>Getting started</h2>
@@ -182,7 +182,7 @@ termux-setup-storage</pre>
       <p>Android lets a computer control a phone over ADB. Wireless debugging lets the phone do it to itself: Core pairs with the phone once, starts a small helper with ADB shell rights, and the other apps ask Core when they need something only the shell may do.</p>
       <ul class="dots">
         <li>The helper is started in its own session, outside the app, the same way Shizuku does it, so it keeps running after the pairing screen closes and when Wi-Fi goes off.</li>
-        <li>Changes are read back, so you see what the phone really did. Some phones lock settings even for the shell, for example CPU limits on Samsung; those need root.</li>
+        <li>Changes are read back so you see what the phone actually applied, and every supported elevation call is logged. Some OEMs lock low-level settings such as CPU limits even for the shell user.</li>
         <li>No root is needed for the family to work; root only unlocks the few settings the shell may not touch.</li>
       </ul>
     </section>
@@ -231,9 +231,9 @@ termux-setup-storage</pre>
     </section>
 
     <section class="doc rv" id="faq"><h2><span class="n">12</span>FAQ</h2>
-      <details><summary>Do I need root?</summary><div>No. Core's helper uses Wireless debugging. A few settings that phone makers lock, such as CPU limits on Samsung, still need root.</div></details>
+      <details><summary>Do I need root?</summary><div>No. Core uses a protected, SPAKE2-paired Wireless Debugging helper that closes debugging ports once active. It does not grant root or bypass Android's security model; OEM-locked controls remain restricted by the OS.</div></details>
       <details><summary>Can I download the apps?</summary><div>Yes. All five apps are in the <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">latest release</a> on GitHub, signed by one certificate. Install Core first.</div></details>
-      <details><summary>Which phones does it run on?</summary><div>Android 11 or newer. It is built and tested on a Galaxy S26; other phones should work, but makers lock different settings.</div></details>
+      <details><summary>Which phones does it run on?</summary><div>Android 11 or newer (no root required). AVF Linux VM features require device support for Android's Virtualization Framework; all other core workbench tools run across Android 11+ devices.</div></details>
       <details><summary>Does it work offline?</summary><div>Yes, with local models in Termux. Online providers and web search need internet.</div></details>
       <details><summary>Why five apps instead of one?</summary><div>Each app does one job with only the permissions it needs, and they can update separately. Core joins them into one system.</div></details>
       <details><summary>Why do the apps look like this?</summary><div>Every app draws its picture live with WebGL2: depth, light running along the lines, particles and the gyroscope. The same engine draws this website and the Showcase.</div></details>
