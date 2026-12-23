@@ -133,17 +133,35 @@ body > .lsn.on small { display: none; }
 
 <div class="wrap">
   <nav class="toc" id="toc" aria-label="Releases">
-    <a href="#v409">4.0.9</a><a href="#v408">4.0.8</a><a href="#v407">4.0.7</a>
+    <a href="#v410">4.1.0</a><a href="#v409">4.0.9</a><a href="#v408">4.0.8</a>
   </nav>
   <main>
     <header class="hero">
       <p class="eyebrow">Meridian Family · what's new</p>
       <h1>What's new</h1>
-      <p class="wn-latestline">Latest: <b>Meridian Family 4.0.9</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
+      <p class="wn-latestline">Latest: <b>Meridian Family 4.1.0</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
       <div class="lsn-slot"><div class="lsn" id="lsn-docs"></div></div>
     </header>
 
-    <section class="doc rv" id="v409"><h2><span class="n">4.0.9</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+    <section class="doc rv" id="v410"><h2><span class="n">4.1.0</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+      <p class="wn-date">23 December 2026</p>
+      <p class="wn-k">Highlights</p>
+      <ul class="dots wn-hl">
+        <li><span><b>Let an online agent use your phone&#x27;s tools.</b> Core has a new page, System &gt; Online. While it is on, Claude, ChatGPT or another agent that speaks MCP can use Meridian: search your library, read a project, do exact sums, run and repair code. It is off until you switch it on, and it shuts by itself after the hours you chose.</span></li>
+        <li><span><b>You stay in charge.</b> Each agent comes in only after you compare a number and tap Allow. Reading is free; anything that runs or changes something shows you exactly what was sent and waits for your tap, every time. One switch sends everybody out.</span></li>
+        <li><span><b>It works with Parallel closed.</b> The tools answer from the background, and a long job goes on while the agent waits.</span></li>
+        <li><span><b>Programs start faster.</b> Small programs run on your phone&#x27;s fast cores with fewer steps around them, and questions about a project are answered from one quick reading.</span></li>
+        <li><span><b>The Fixer knows Java.</b> It repairs unknown names, missing imports and missing marks, and it reads Bash errors better. It also catches common slips such as `json.load` for `json.loads`, the end of a list, or `sort()` used as a value.</span></li>
+        <li><span><b>Diagrams from text work in Parallel too</b>, not only in Chat.</span></li>
+        <li><span><b>Safer pictures.</b> Code a model writes for Media runs behind a barrier, without your files, commands or the network.</span></li>
+        <li><span><b>Models you pick yourself are checked.</b> A download from Hugging Face is compared with the checksum it states.</span></li>
+        <li><span><b>Trust is earned.</b> What another app says about a piece of knowledge no longer counts as seen on your phone unless something really ran.</span></li>
+        <li><span><b>Self-Test knocks on the new door.</b> It checks that a stranger cannot get in.</span></li>
+      </ul>
+      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.1.0" target="_blank" rel="noopener">Download 4.1.0 and its checksums</a></p>
+    </section>
+
+    <section class="doc rv" id="v409"><h2><span class="n">4.0.9</span>Meridian Family</h2>
       <p class="wn-date">23 December 2026</p>
       <p class="wn-k">Highlights</p>
       <ul class="dots wn-hl">
@@ -177,20 +195,6 @@ body > .lsn.on small { display: none; }
         <li><span><b>The glass is back.</b> One missing bracket had switched off most of the design since 4.0.6: menus were see-through and words lay on words. Menus, sheets and cards have their ground again in all five apps.</span></li>
       </ul>
       <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.0.8" target="_blank" rel="noopener">Download 4.0.8 and its checksums</a></p>
-    </section>
-
-    <section class="doc rv" id="v407"><h2><span class="n">4.0.7</span>Meridian Family</h2>
-      <p class="wn-date">21 December 2026</p>
-      <p class="wn-k">Highlights</p>
-      <ul class="dots wn-hl">
-        <li><span><b>Core Setup runs end to end.</b> Fixed setup inventory parsing and added a clean fallback to Termux&#x27;s installed `llama-server` when a prebuilt engine entry is not published yet, so Run setup no longer stalls silently.</span></li>
-        <li><span><b>Clear setup errors, progress, and mobile-data option.</b> Setup now shows live progress bars for active steps, surfaces exact error and failure details, and offers a Download on mobile data button when a download is waiting for Wi-Fi.</span></li>
-        <li><span><b>Numbered manual setup order.</b> Setup steps 1 to 7 are now numbered and marked Required or Optional so anyone installing parts by hand knows what comes first, while Install all still handles everything in one tap.</span></li>
-        <li><span><b>Chat search port 8084 UI fixed.</b> Matched both `embed`/`embedding` and `rerank`/`reranker` port roles, and tapping Its settings now minimizes the floating port window cleanly.</span></li>
-        <li><span><b>Aurora knows the full setup flow.</b> Updated Aurora&#x27;s built-in manual with the numbered setup order, Required vs Optional breakdown, Install all, and port 8084/8086 troubleshooting.</span></li>
-        <li><span><b>Self-Test and storage polish.</b> Fixed Self-Test app launch rotation, mid-step Stop and undo handling, Core-only `qa.top`, and the storage card.</span></li>
-      </ul>
-      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.0.7" target="_blank" rel="noopener">Download 4.0.7 and its checksums</a></p>
     </section>
 
     <p class="wn-older"><a href="history.html">Every earlier release is in Documentation: Release history</a> · <a href="https://github.com/kukirin-ui/meridian-releases/releases" target="_blank" rel="noopener">downloads on GitHub</a></p>
