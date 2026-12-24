@@ -11,10 +11,13 @@
     if (cur.trim()) out.push(cur.trim()); return out;
   }
   var voice = null;
+  /* the voice speaks the language the page is shown in (js/i18n.js); without one on the phone, the system picks by the language tag */
+  var TAG = { en: "en-US", hr: "hr-HR", de: "de-DE", zh: "zh-CN", es: "es-ES" };
+  function lang() { return (W.MeridianLang && W.MeridianLang.get()) || "en"; }
   function pickVoice() {
-    if (!S) return; var vs = S.getVoices() || [], best = null, score = -1;
-    vs.forEach(function (v) { var l = (v.lang || "").toLowerCase(), s = 0; if (l.indexOf("en") !== 0) return;
-      if (l === "en-us" || l === "en_us") s += 3; else if (l === "en-gb" || l === "en_gb") s += 2; else s += 1;
+    if (!S) return; var vs = S.getVoices() || [], best = null, score = -1, want = lang();
+    vs.forEach(function (v) { var l = (v.lang || "").toLowerCase(), s = 0; if (l.split(/[-_]/)[0] !== want) return;
+      if (l === "en-us" || l === "en_us") s += 3; else if (l === "en-gb" || l === "en_gb" || l.replace("_", "-") === (TAG[want] || "").toLowerCase()) s += 2; else s += 1;
       if (/google|natural|neural|premium|enhanced|samantha|daniel/i.test(v.name)) s += 3; if (v.localService) s += 1; if (s > score) { score = s; best = v; } });
     voice = best;
   }
@@ -49,7 +52,7 @@
       function next() {
         if (my !== run) return;
         if (k >= parts.length) { speak(i + 1); return; }
-        var u = new SpeechSynthesisUtterance(parts[k++]); if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = "en-US";
+        var u = new SpeechSynthesisUtterance(parts[k++]); if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = TAG[lang()] || "en-US";
         u.rate = 1; u.pitch = 1; u.onend = function () { if (my === run) next(); }; u.onerror = function (e) { if (my === run && e.error !== "interrupted" && e.error !== "canceled") next(); };
         S.speak(u);
       }
@@ -59,7 +62,7 @@
     function end() { run++; try { S.cancel(); } catch (e) {} state = "idle"; idx = 0; mark(null); paint(); if (o.onStop) o.onStop(); }
     go.addEventListener("click", function () {
       if (state === "play") { run++; try { S.cancel(); } catch (e) {} state = "pause"; paint(); return; }
-      if (state === "idle") { units = o.units(); idx = 0; if (o.onStart) o.onStart(); }
+      if (state === "idle") { pickVoice(); units = o.units(); idx = 0; if (o.onStart) o.onStart(); }
       speak(idx);
     });
     stop.addEventListener("click", end);
@@ -81,7 +84,7 @@
       var t;
       if (el.matches(".stat")) t = (el.querySelector("b") || {}).getAttribute ? el.querySelector("b").getAttribute("data-count") + " " + clean(el.querySelector("span").textContent) : clean(el.textContent);
       else if (el.matches("details")) t = clean(el.querySelector("summary").textContent) + ". " + clean(el.querySelector("div").textContent);
-      else if (el.matches(".chips")) t = "Built with: " + Array.prototype.map.call(el.children, function (c) { return clean(c.textContent); }).join(", ") + ".";
+      else if (el.matches(".chips")) t = (W.MeridianLang ? W.MeridianLang.tr("Built with:") : "Built with:") + " " + Array.prototype.map.call(el.children, function (c) { return clean(c.textContent); }).join(", ") + ".";
       else if (el.matches(".app, .lic > div, .help > div, .road li")) t = Array.prototype.map.call(el.children, function (c) { return clean(c.textContent).replace(/[.:]?$/, "."); }).join(" ");
       else { var c = el.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll(".n, .lsn"), function (x) { x.remove(); }); t = clean(c.textContent); }
       if (t) out.push({ el: el, text: t });
