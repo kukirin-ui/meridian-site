@@ -31,7 +31,7 @@ ul.dots{margin:4px 0 8px;padding-left:18px}ul.dots li{margin:4px 0;color:#cfd7f3
 </main>
 <script>
 (function(){
-  var box=document.getElementById("hist"),lines=document.getElementById("lines"),K={stable:"Release",beta:"Beta",internal:"Internal build",prepared:"Prepared"};
+  var box=document.getElementById("hist"),lines=document.getElementById("lines"),K={stable:"Release"};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function open(d){if(d.dataset.done)return;d.dataset.done="1";var b=d.querySelector(".body");b.textContent="Loading…";
     fetch("history/"+d.id+".json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){b.innerHTML=j.html;},function(e){b.textContent="Could not load this version ("+e.message+"). Try again.";delete d.dataset.done;});}
