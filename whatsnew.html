@@ -133,17 +133,35 @@ body > .lsn.on small { display: none; }
 
 <div class="wrap">
   <nav class="toc" id="toc" aria-label="Releases">
-    <a href="#v412">4.1.2</a><a href="#v411">4.1.1</a><a href="#v410">4.1.0</a>
+    <a href="#v413">4.1.3</a><a href="#v412">4.1.2</a><a href="#v411">4.1.1</a>
   </nav>
   <main>
     <header class="hero">
       <p class="eyebrow">Meridian Family · what's new</p>
       <h1>What's new</h1>
-      <p class="wn-latestline">Latest: <b>Meridian Family 4.1.2</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
+      <p class="wn-latestline">Latest: <b>Meridian Family 4.1.3</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
       <div class="lsn-slot"><div class="lsn" id="lsn-docs"></div></div>
     </header>
 
-    <section class="doc rv" id="v412"><h2><span class="n">4.1.2</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+    <section class="doc rv" id="v413"><h2><span class="n">4.1.3</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+      <p class="wn-date">24 December 2026</p>
+      <p class="wn-k">Highlights</p>
+      <ul class="dots wn-hl">
+        <li><span><b>&quot;No problems found&quot; now means it was checked.</b> A checker that crashed, ran out of time or skipped a file used to read as clean. It now says that it was not checked, in Diagnose, in the code check and in the Forge.</span></li>
+        <li><span><b>Diagnose asks better questions.</b> A check that this phone cannot make (no permission, a missing tool) is no longer counted as proof of anything, and no repair is offered while two checks contradict each other.</span></li>
+        <li><span><b>The Fixer keeps what works.</b> A change that only moves the error is no longer taken for progress, a program&#x27;s own broken test gets repaired, and a file that was already proven is not written over.</span></li>
+        <li><span><b>Your secrets have one guard.</b> One list of what a key or a password looks like now covers logs, the audit, training traces and what goes to a model, in every app.</span></li>
+        <li><span><b>Online access is stricter.</b> The Allow question names the exact path, link or value, a key goes only to the service it belongs to, and nothing leaves the phone while the internet switch is off, whatever the address looks like.</span></li>
+        <li><span><b>Updates check who signed them.</b> The certificate of a new version is compared before it is offered, an older version is refused, and Termux itself, which holds the models, is never offered for removal.</span></li>
+        <li><span><b>Undo gives back exactly what was there.</b> A recipe saves before it changes anything; when it cannot save, it does not start. A Forge product that could not be saved whole leaves no half-written folder.</span></li>
+        <li><span><b>Auto feed no longer spins.</b> Without a language that has its tools it ends and says so, and while Termux is away it waits.</span></li>
+        <li><span><b>Core watches the switches you do not see.</b> When the internet or an app&#x27;s helper is off, Health says which one and what waits because of it, and one tap switches it on. Aurora knows them too: ask her what is switched off.</span></li>
+        <li><span><b>The Translator can be used again.</b> Tell Aurora to turn on the translator: its Croatian pack now comes from Mozilla&#x27;s own storage, because the old address had stopped working.</span></li>
+      </ul>
+      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.1.3" target="_blank" rel="noopener">Download 4.1.3 and its checksums</a></p>
+    </section>
+
+    <section class="doc rv" id="v412"><h2><span class="n">4.1.2</span>Meridian Family</h2>
       <p class="wn-date">24 December 2026</p>
       <p class="wn-k">Highlights</p>
       <ul class="dots wn-hl">
@@ -169,24 +187,6 @@ body > .lsn.on small { display: none; }
         <li><span><b>Aurora comes with the first page.</b> Her window waited two seconds in Chat and up to eight elsewhere, then jumped in. It now follows the page by about a second or less, and fades in.</span></li>
       </ul>
       <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.1.1" target="_blank" rel="noopener">Download 4.1.1 and its checksums</a></p>
-    </section>
-
-    <section class="doc rv" id="v410"><h2><span class="n">4.1.0</span>Meridian Family</h2>
-      <p class="wn-date">23 December 2026</p>
-      <p class="wn-k">Highlights</p>
-      <ul class="dots wn-hl">
-        <li><span><b>Let an online agent use your phone&#x27;s tools.</b> Core has a new page, System &gt; Online. While it is on, Claude, ChatGPT or another agent that speaks MCP can use Meridian: search your library, read a project, do exact sums, run and repair code. It is off until you switch it on, and it shuts by itself after the hours you chose.</span></li>
-        <li><span><b>You stay in charge.</b> Each agent comes in only after you compare a number and tap Allow. Reading is free; anything that runs or changes something shows you exactly what was sent and waits for your tap, every time. One switch sends everybody out.</span></li>
-        <li><span><b>It works with Parallel closed.</b> The tools answer from the background, and a long job goes on while the agent waits.</span></li>
-        <li><span><b>Programs start faster.</b> Small programs run on your phone&#x27;s fast cores with fewer steps around them, and questions about a project are answered from one quick reading.</span></li>
-        <li><span><b>The Fixer knows Java.</b> It repairs unknown names, missing imports and missing marks, and it reads Bash errors better. It also catches common slips such as `json.load` for `json.loads`, the end of a list, or `sort()` used as a value.</span></li>
-        <li><span><b>Diagrams from text work in Parallel too</b>, not only in Chat.</span></li>
-        <li><span><b>Safer pictures.</b> Code a model writes for Media runs behind a barrier, without your files, commands or the network.</span></li>
-        <li><span><b>Models you pick yourself are checked.</b> A download from Hugging Face is compared with the checksum it states.</span></li>
-        <li><span><b>Trust is earned.</b> What another app says about a piece of knowledge no longer counts as seen on your phone unless something really ran.</span></li>
-        <li><span><b>Self-Test knocks on the new door.</b> It checks that a stranger cannot get in.</span></li>
-      </ul>
-      <p class="wn-dl"><a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.1.0" target="_blank" rel="noopener">Download 4.1.0 and its checksums</a></p>
     </section>
 
     <p class="wn-older"><a href="history.html">Every earlier release is in Documentation: Release history</a> · <a href="https://github.com/kukirin-ui/meridian-releases/releases" target="_blank" rel="noopener">downloads on GitHub</a></p>
