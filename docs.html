@@ -146,7 +146,7 @@ body > .lsn.on small { display: none; }
     <section class="doc rv" id="apps"><h2><span class="n">02</span>The five apps</h2>
       <div class="apps">
         <div class="app" style="--c:#f2b85a"><b>Core</b><span>Shared resource governor, sealed Trust Ledger, persistent Termux job runner, Self-Test, and protected rootless Wireless Debugging helper.</span></div>
-        <div class="app" style="--c:#a87cff"><b>Chat</b><span>Optional local GGUF (llama.cpp), LiteRT-LM (NPU/GPU/CPU), or user-supplied API keys, ~3,500 knowledge cards, offline translation, and Aurora voice router.</span></div>
+        <div class="app" style="--c:#a87cff"><b>Chat</b><span>Optional local GGUF (llama.cpp) or LiteRT-LM (NPU/GPU/CPU) models, ~3,500 knowledge cards, offline translation, and Aurora voice router.</span></div>
         <div class="app" style="--c:#ff7a3d"><b>Gaming</b><span>Live CPU cluster, GPU, thermal, battery, and network telemetry via Core, thermal-cutoff benchmarks, Game Bubble FPS overlay, and per-game profiles.</span></div>
         <div class="app" style="--c:#4c9bff"><b>Parallel</b><span>Android Lab (AVF Alpine Linux VM, on-phone APK builds, HAL/SELinux/kernel testing, GitHub KVM runner), 12-language sandbox Fixer, fails-first Coder, Forge, and deterministic Media Engine.</span></div>
         <div class="app" style="--c:#2dd4bf"><b>NullCloud</b><span>Local-first Research Studio: public HTTPS and PDF fetching gated by a master internet switch, Morning Radar, and two-source verified knowledge cards.</span></div>
@@ -225,7 +225,7 @@ termux-setup-storage</pre>
         <li>No accounts, no analytics, no tracking.</li>
         <li>Chats, learned cards, recipes and settings stay in the apps' storage on the phone.</li>
         <li>Data leaves the phone only when you use an online provider or web search you chose, and only to that service.</li>
-        <li>API keys stay on the phone and are left out of exports.</li>
+        <li>Online models are switched off in this release. Keys you saved stay on the phone and are left out of exports.</li>
         <li>This website keeps only your Motion, Level and Colour settings, in your own browser. Listen uses your device's own voice.</li>
       </ul>
     </section>
@@ -238,7 +238,7 @@ termux-setup-storage</pre>
       <details><summary>Why five apps instead of one?</summary><div>Each app does one job with only the permissions it needs, and they can update separately. Core joins them into one system.</div></details>
       <details><summary>Why do the apps look like this?</summary><div>Every app draws its picture live with WebGL2: depth, light running along the lines, particles and the gyroscope. The same engine draws this website and the Showcase.</div></details>
       <details><summary>Was it really built on a phone?</summary><div>Yes. No PC: Termux on the phone, AI coding agents for the code, and every build is made, signed and tested on the phone itself.</div></details>
-      <details><summary>What happens to my API keys?</summary><div>They stay on the phone, are sent only to the provider they belong to, and are never included in exports.</div></details>
+      <details><summary>What happens to my API keys?</summary><div>They stay on the phone and are never included in exports. Online models are switched off in this release, so no key is sent to a model provider.</div></details>
     </section>
 
     <section class="doc rv" id="about"><h2><span class="n">13</span>About</h2>
