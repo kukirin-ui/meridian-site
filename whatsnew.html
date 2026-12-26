@@ -133,18 +133,29 @@ body > .lsn.on small { display: none; }
 
 <div class="wrap">
   <nav class="toc" id="toc" aria-label="Releases">
-    <a href="#v414">4.1.4</a><a href="#v413">4.1.3</a><a href="#v412">4.1.2</a>
+    <a href="#v415">4.1.5</a><a href="#v414">4.1.4</a><a href="#v413">4.1.3</a>
   </nav>
   <main>
     <header class="hero">
       <p class="eyebrow">Meridian Family · what's new</p>
       <h1>What's new</h1>
-      <p class="wn-latestline">Latest: <b>Meridian Family 4.1.4</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
+      <p class="wn-latestline">Latest: <b>Meridian Family 4.1.5</b>. All five apps are updated together and signed by one certificate. <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">Download the latest release</a>.</p>
       <div class="lsn-slot"><div class="lsn" id="lsn-docs"></div></div>
     </header>
 
-    <section class="doc rv" id="v414"><h2><span class="n">4.1.4</span>Meridian Family <em class="wn-latest">Latest</em></h2>
+    <section class="doc rv" id="v415"><h2><span class="n">4.1.5</span>Meridian Family <em class="wn-latest">Latest</em></h2>
       <p class="wn-date">26 December 2026</p>
+      <p class="wn-k">Highlights</p>
+      <ul class="dots wn-hl">
+        <li><span><b>Chat, Parallel and NullCloud open at once.</b> At every start these three searched the whole library once for each saved news item, twice over, and stood still until the last one was answered. NullCloud now does that once per item, in the background, when it collects the news.</span></li>
+        <li><span><b>Chat&#x27;s menu no longer stutters.</b> The same search ran each time the menu opened, a page was chosen or the menu closed. Chat now fills only the drawer that is open.</span></li>
+        <li><span><b>The news list has an end.</b> It kept 21 days and grew every morning, so each start was slower than the day before. It now keeps seven days, at most 240 items.</span></li>
+      </ul>
+      <p class="wn-dl"><a href="history.html#v415">Everything new in 4.1.5</a> · <a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.1.5" target="_blank" rel="noopener">Download 4.1.5 and its checksums</a></p>
+    </section>
+
+    <section class="doc rv" id="v414"><h2><span class="n">4.1.4</span>Meridian Family</h2>
+      <p class="wn-date">25 December 2026</p>
       <p class="wn-k">Highlights</p>
       <ul class="dots wn-hl">
         <li><span><b>The apps open without standing still.</b> A page that opened asked Core for up to 190 readings one after another and stood until each was answered. They are now fetched together in the background while the page is being read, so a slow Core no longer freezes a half-drawn screen.</span></li>
@@ -163,17 +174,6 @@ body > .lsn.on small { display: none; }
         <li><span><b>The Fixer keeps what works.</b> A change that only moves the error is no longer taken for progress, a program&#x27;s own broken test gets repaired, and a file that was already proven is not written over.</span></li>
       </ul>
       <p class="wn-dl"><a href="history.html#v413">Everything new in 4.1.3</a> · <a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.1.3" target="_blank" rel="noopener">Download 4.1.3 and its checksums</a></p>
-    </section>
-
-    <section class="doc rv" id="v412"><h2><span class="n">4.1.2</span>Meridian Family</h2>
-      <p class="wn-date">24 December 2026</p>
-      <p class="wn-k">Highlights</p>
-      <ul class="dots wn-hl">
-        <li><span><b>No more black screen at the start.</b> Chat, Gaming, Parallel and NullCloud stood still until Core was awake, up to seconds after an update. The page now shows at once, Core wakes in the background, and the page fills in when it is there.</span></li>
-        <li><span><b>Buttons answer at once.</b> Every drawing asked Core for the internet switch and waited without a limit, and Chat opened its saved key in the phone&#x27;s secure chip each time. Both answers are now kept ready.</span></li>
-        <li><span><b>The living background steps back.</b> It holds still for a moment when you press, and takes fewer frames by itself on a phone that cannot keep up.</span></li>
-      </ul>
-      <p class="wn-dl"><a href="history.html#v412">Everything new in 4.1.2</a> · <a href="https://github.com/kukirin-ui/meridian-releases/releases/tag/v4.1.2" target="_blank" rel="noopener">Download 4.1.2 and its checksums</a></p>
     </section>
 
     <p class="wn-older"><a href="history.html">Every earlier release is in Documentation: Release history</a> · <a href="https://github.com/kukirin-ui/meridian-releases/releases" target="_blank" rel="noopener">downloads on GitHub</a></p>
