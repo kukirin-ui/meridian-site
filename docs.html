@@ -175,7 +175,7 @@ body > .lsn.on small { display: none; }
 mkdir -p ~/.termux ~/models
 echo 'allow-external-apps=true' &gt;&gt; ~/.termux/termux.properties &amp;&amp; termux-reload-settings
 termux-setup-storage</pre>
-      <div class="note">Download the five apps from the <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">latest release</a>. On first start Core sets up Termux for you: it installs what is missing and keeps what you already have. The block above is only for setting it up by hand.</div>
+      <div class="note">Download the five apps from the <a href="https://github.com/kukirin-ui/Meridian-Code/releases/latest" target="_blank" rel="noopener">latest release</a>. On first start Core sets up Termux for you: it installs what is missing and keeps what you already have. The block above is only for setting it up by hand.</div>
     </section>
 
     <section class="doc rv" id="core"><h2><span class="n">05</span>How Core works without root</h2>
@@ -232,7 +232,7 @@ termux-setup-storage</pre>
 
     <section class="doc rv" id="faq"><h2><span class="n">12</span>FAQ</h2>
       <details><summary>Do I need root?</summary><div>No. Core uses a protected, SPAKE2-paired Wireless Debugging helper that closes debugging ports once active. It does not grant root or bypass Android's security model; OEM-locked controls remain restricted by the OS.</div></details>
-      <details><summary>Can I download the apps?</summary><div>Yes. All five apps are in the <a href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener">latest release</a> on GitHub, signed by one certificate. Install Core first.</div></details>
+      <details><summary>Can I download the apps?</summary><div>Yes. All five apps are in the <a href="https://github.com/kukirin-ui/Meridian-Code/releases/latest" target="_blank" rel="noopener">latest release</a> on GitHub, signed by one certificate. Install Core first.</div></details>
       <details><summary>Which phones does it run on?</summary><div>Android 11 or newer (no root required). AVF Linux VM features require device support for Android's Virtualization Framework; all other core workbench tools run across Android 11+ devices.</div></details>
       <details><summary>Does it work offline?</summary><div>Yes, with local models in Termux. Online providers and web search need internet.</div></details>
       <details><summary>Why five apps instead of one?</summary><div>Each app does one job with only the permissions it needs, and they can update separately. Core joins them into one system.</div></details>
@@ -320,7 +320,7 @@ window.MERIDIAN_EMBLEM = "data:image/webp;base64,UklGRuZzAABXRUJQVlA4WAoAAAAQAAA
 })();
 </script>
 <!-- meridian-download-2 -->
-<a class="mdl-dl" href="https://github.com/kukirin-ui/meridian-releases/releases/latest" target="_blank" rel="noopener" aria-label="Download Meridian Family (latest release, Android)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
+<a class="mdl-dl" href="https://github.com/kukirin-ui/Meridian-Code/releases/latest" target="_blank" rel="noopener" aria-label="Download Meridian Family (latest release, Android)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
 <style>.mdl-dl{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 0px);z-index:2147483000;display:inline-flex;align-items:center;gap:8px;
 padding:12px 20px;border-radius:999px;font:700 15px/1 "Manrope",system-ui,sans-serif;text-decoration:none;color:#05030c;background:#48d8ff;box-shadow:0 6px 22px rgba(72,216,255,.45),0 2px 6px rgba(0,0,0,.5);min-height:46px}
 .mdl-dl:focus-visible{outline:3px solid #eef3ff;outline-offset:3px}@media print{.mdl-dl{display:none}}</style>
