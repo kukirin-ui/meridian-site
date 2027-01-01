@@ -12,7 +12,52 @@
 <meta property="og:image" content="https://kukirin-ui.github.io/meridian-site/assets/meridian-card-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alen Požun","email":"mailto:kalyx.solutions@proton.me","url":"https://kukirin-ui.github.io/meridian-site/","sameAs":["https://x.com/termuxSolutions","https://github.com/kukirin-ui","https://www.linkedin.com/in/alenpozun/"],"knowsAbout":["Android","Termux","llama.cpp","WebGL"]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Alen Požun",
+      "email": "mailto:kalyx.solutions@proton.me",
+      "url": "https://kukirin-ui.github.io/meridian-site/",
+      "sameAs": [
+        "https://x.com/termuxSolutions",
+        "https://github.com/kukirin-ui",
+        "https://www.linkedin.com/in/alenpozun/"
+      ],
+      "knowsAbout": [
+        "Android",
+        "Termux",
+        "llama.cpp",
+        "WebGL"
+      ],
+      "@id": "https://kukirin-ui.github.io/meridian-site/#person"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kukirin-ui.github.io/meridian-site/#website",
+      "url": "https://kukirin-ui.github.io/meridian-site/",
+      "name": "Meridian Family",
+      "publisher": {
+        "@id": "https://kukirin-ui.github.io/meridian-site/#person"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Meridian Family",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Android 11+",
+      "@id": "https://kukirin-ui.github.io/meridian-site/#software",
+      "url": "https://kukirin-ui.github.io/meridian-site/meridian-android-workbench.html",
+      "author": {
+        "@id": "https://kukirin-ui.github.io/meridian-site/#person"
+      }
+    }
+  ]
+}
+</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Meridian Family">
 <meta name="twitter:description" content="Meridian Family 4.2.15: rootless on-device Android Lab (AVF Linux VM and on-phone builds), 12-language sandbox-verified Fixer, deterministic Media Engine, Gaming telemetry, NullCloud research, and optional local AI. Five GPLv3 Android apps around one Core, built on a phone in Termux.">
@@ -266,11 +311,7 @@ footer b { color: var(--ink); font-weight: 600; }
 .still .bgimg { position: sticky; top: 0; height: 100vh; width: 100%; object-fit: cover; opacity: .62; display: block; margin-bottom: -100vh; pointer-events: none; }
 .still .app .card, .still .system .card { top: 30vh; }
 .still .family { display: block; padding-top: 30vh; }   /* a row of picture + card would be wider than a phone */
-.loading { position: fixed; z-index: 3; left: 50%; bottom: 20px; transform: translateX(-50%); font: 600 12px/1 var(--display); letter-spacing: .28em; text-transform: uppercase; color: var(--mute); transition: opacity .6s; }
-.loading.done { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .cue::after { animation: none; } }
-.newstrip{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin-top:18px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,12,28,.55);color:#eef;text-decoration:none;font:500 14px/1.3 Manrope,system-ui,sans-serif;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.newstrip b{font:700 11px/1 Rajdhani,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7fe3ff;white-space:nowrap}
+.loading { position: fixed; z-index: 3; left: 50%; bottom: 20px; transform: translateX(-50%); font: 600 12px/1 var(--display); letter-spacing: .28em; text-transformtext-transform:uppercase;color:#7fe3ff;white-space:nowrap}
 .newstrip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .newstrip i{font-style:normal;opacity:.8}
 .newstrip:focus-visible{outline:2px solid #7fe3ff;outline-offset:3px}
