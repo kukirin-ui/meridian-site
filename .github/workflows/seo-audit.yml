@@ -1,0 +1,35 @@
+name: Meridian SEO Audit
+
+on:
+  push:
+    branches:
+      - main
+      - "ci/**"
+      - "seo/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  seo-audit:
+    name: SEO metadata and structured data
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run SEO audit
+        run: python tools/seo-audit.py
