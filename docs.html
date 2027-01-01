@@ -178,7 +178,7 @@ body > .lsn.on small { display: none; }
 mkdir -p ~/.termux ~/models
 echo 'allow-external-apps=true' &gt;&gt; ~/.termux/termux.properties &amp;&amp; termux-reload-settings
 termux-setup-storage</pre>
-      <div class="note">Download the five apps from the <a href="https://github.com/kukirin-ui/Meridian-Code/releases/latest" target="_blank" rel="noopener">latest release</a>. On first start Core sets up Termux for you: it installs what is missing and keeps what you already have. The block above is only for setting it up by hand.</div>
+      <div class="note">Download the five apps from the <a href="https://github.com/kukirin-ui/Meridian-Code/releases/latest" target="_blank" rel="noopener noreferrer">latest release</a>. On first start Core sets up Termux for you: it installs what is missing and keeps what you already have. The block above is only for setting it up by hand.</div>
     </section>
 
     <section class="doc rv" id="core"><h2><span class="n">05</span>How Core works without root</h2>
@@ -235,7 +235,7 @@ termux-setup-storage</pre>
 
     <section class="doc rv" id="faq"><h2><span class="n">12</span>FAQ</h2>
       <details><summary>Do I need root?</summary><div>No. Core uses a protected, SPAKE2-paired Wireless Debugging helper that closes debugging ports once active. It does not grant root or bypass Android's security model; OEM-locked controls remain restricted by the OS.</div></details>
-      <details><summary>Can I download the apps?</summary><div>Yes. All five apps are in the <a href="https://github.com/kukirin-ui/Meridian-Code/releases/latest" target="_blank" rel="noopener">latest release</a> on GitHub, signed by one certificate. Install Core first.</div></details>
+      <details><summary>Can I download the apps?</summary><div>Yes. All five apps are in the <a href="https://github.com/kukirin-ui/Meridian-Code/releases/latest" target="_blank" rel="noopener noreferrer">latest release</a> on GitHub, signed by one certificate. Install Core first.</div></details>
       <details><summary>Which phones does it run on?</summary><div>Android 11 or newer (no root required). AVF Linux VM features require device support for Android's Virtualization Framework; all other core workbench tools run across Android 11+ devices.</div></details>
       <details><summary>Does it work offline?</summary><div>Yes, with local models in Termux. Online providers and web search need internet.</div></details>
       <details><summary>Why five apps instead of one?</summary><div>Each app does one job with only the permissions it needs, and they can update separately. Core joins them into one system.</div></details>
@@ -252,18 +252,18 @@ termux-setup-storage</pre>
     <section class="doc rv" id="thanks"><h2><span class="n">14</span>Thanks to</h2>
       <p>Meridian stands on these open projects. Thank you to everyone who builds and maintains them.</p>
       <div class="lic">
-        <div><b><a href="https://github.com/MuntashirAkon/libadb-android" target="_blank" rel="noopener">libadb-android</a></b><i>Apache-2.0</i><small>Muntashir Al-Islam and contributors. ADB pairing and connection inside Core's helper (used under its Apache-2.0 option).</small></div>
-        <div><b><a href="https://boringssl.googlesource.com/boringssl/" target="_blank" rel="noopener">BoringSSL</a></b><i>OpenSSL · ISC · Apache-2.0</i><small>Pairing cryptography (SPAKE2), packaged for Android by vvb2060.</small></div>
-        <div><b><a href="https://github.com/google/conscrypt" target="_blank" rel="noopener">Conscrypt</a></b><i>Apache-2.0</i><small>TLS for the helper connection.</small></div>
-        <div><b><a href="https://www.bouncycastle.org/" target="_blank" rel="noopener">Bouncy Castle</a></b><i>MIT</i><small>Certificates and keys for pairing.</small></div>
+        <div><b><a href="https://github.com/MuntashirAkon/libadb-android" target="_blank" rel="noopener noreferrer">libadb-android</a></b><i>Apache-2.0</i><small>Muntashir Al-Islam and contributors. ADB pairing and connection inside Core's helper (used under its Apache-2.0 option).</small></div>
+        <div><b><a href="https://boringssl.googlesource.com/boringssl/" target="_blank" rel="noopener noreferrer">BoringSSL</a></b><i>OpenSSL · ISC · Apache-2.0</i><small>Pairing cryptography (SPAKE2), packaged for Android by vvb2060.</small></div>
+        <div><b><a href="https://github.com/google/conscrypt" target="_blank" rel="noopener noreferrer">Conscrypt</a></b><i>Apache-2.0</i><small>TLS for the helper connection.</small></div>
+        <div><b><a href="https://www.bouncycastle.org/" target="_blank" rel="noopener noreferrer">Bouncy Castle</a></b><i>MIT</i><small>Certificates and keys for pairing.</small></div>
         <div><b>AndroidX SQLite · Kotlin standard library</b><i>Apache-2.0</i><small>Core's database.</small></div>
         <div><b>jni-rs · serde_json</b><i>MIT · Apache-2.0</i><small>The Rust parts and their way into the apps.</small></div>
-        <div><b><a href="https://termux.dev/" target="_blank" rel="noopener">Termux</a></b><i>GPL-3.0</i><small>The Linux environment the family works with. Meridian talks to Termux; it does not include it.</small></div>
-        <div><b><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a></b><i>MIT</i><small>Local models on the phone, installed in Termux.</small></div>
-        <div><b><a href="https://elevenlabs.io/music" target="_blank" rel="noopener">Eleven Music</a></b><i>Commercial licence</i><small>The source tracks of the official Meridian track, generated by Alen Požun on a paid plan, then cut and mixed for this website.</small></div>
+        <div><b><a href="https://termux.dev/" target="_blank" rel="noopener noreferrer">Termux</a></b><i>GPL-3.0</i><small>The Linux environment the family works with. Meridian talks to Termux; it does not include it.</small></div>
+        <div><b><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">llama.cpp</a></b><i>MIT</i><small>Local models on the phone, installed in Termux.</small></div>
+        <div><b><a href="https://elevenlabs.io/music" target="_blank" rel="noopener noreferrer">Eleven Music</a></b><i>Commercial licence</i><small>The source tracks of the official Meridian track, generated by Alen Požun on a paid plan, then cut and mixed for this website.</small></div>
         <div><b>Rajdhani · Manrope</b><i>SIL OFL 1.1</i><small>The typefaces on this website, served by Google Fonts.</small></div>
-        <div><b><a href="https://simpleicons.org/" target="_blank" rel="noopener">Simple Icons</a></b><i>CC0</i><small>The X, GitHub and XDA logos.</small></div>
-        <div><b><a href="https://fontawesome.com/" target="_blank" rel="noopener">Font Awesome Free</a></b><i>CC BY 4.0</i><small>The LinkedIn logo.</small></div>
+        <div><b><a href="https://simpleicons.org/" target="_blank" rel="noopener noreferrer">Simple Icons</a></b><i>CC0</i><small>The X, GitHub and XDA logos.</small></div>
+        <div><b><a href="https://fontawesome.com/" target="_blank" rel="noopener noreferrer">Font Awesome Free</a></b><i>CC BY 4.0</i><small>The LinkedIn logo.</small></div>
       </div>
       <p style="margin-top:12px;font-size:13px;color:var(--mute)">X, GitHub, LinkedIn and XDA are trademarks of their owners and are used only to link to profiles. Full notices ship with the apps.</p>
     </section>
@@ -323,7 +323,7 @@ window.MERIDIAN_EMBLEM = "data:image/webp;base64,UklGRuZzAABXRUJQVlA4WAoAAAAQAAA
 })();
 </script>
 <!-- meridian-download-2 -->
-<a class="mdl-dl" href="https://github.com/kukirin-ui/Meridian-Code/releases/latest" target="_blank" rel="noopener" aria-label="Download Meridian Family (latest release, Android)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
+<a class="mdl-dl" href="https://github.com/kukirin-ui/Meridian-Code/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download Meridian Family (latest release, Android)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download</a>
 <style>.mdl-dl{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 0px);z-index:2147483000;display:inline-flex;align-items:center;gap:8px;
 padding:12px 20px;border-radius:999px;font:700 15px/1 "Manrope",system-ui,sans-serif;text-decoration:none;color:#05030c;background:#48d8ff;box-shadow:0 6px 22px rgba(72,216,255,.45),0 2px 6px rgba(0,0,0,.5);min-height:46px}
 .mdl-dl:focus-visible{outline:3px solid #eef3ff;outline-offset:3px}@media print{.mdl-dl{display:none}}</style>
