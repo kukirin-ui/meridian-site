@@ -344,7 +344,9 @@ def audit():
             ]:
                 if not app.get(key):
                     errors.append(f"Homepage SoftwareApplication missing {key}")
-            if app.get("softwareVersion") != "4.2.15":
+            bench = next((x for x in schema_objects((ROOT / "meridian-android-workbench.html").read_text(encoding="utf-8"))
+                          if object_type(x, "SoftwareApplication")), {})
+            if app.get("softwareVersion") != bench.get("softwareVersion"):
                 errors.append("Homepage SoftwareApplication version differs from Workbench")
             if app.get("author", {}).get("@id") != BASE + "/#person":
                 errors.append("Homepage SoftwareApplication author reference mismatch")
